@@ -1,13 +1,15 @@
 'use client'
 
 import Link from 'next/link'
-import {Clock} from 'lucide-react'
+import {CalendarPlus, Clock} from 'lucide-react'
+import {stegaClean} from 'next-sanity'
 import {useSyncExternalStore} from 'react'
 
 import type {EventItem} from '@/sanity/types'
 
 const TIME_ZONE = 'Africa/Lagos'
 const GRACE_MS = 6 * 60 * 60 * 1000 // keep an event listed for 6 hours after it starts
+const DEFAULT_DURATION_MS = 2 * 60 * 60 * 1000
 
 const loadedAt = Date.now()
 const subscribe = () => () => {}
@@ -36,18 +38,49 @@ export function formatEventDate(iso: string) {
   return `${ordinal(Number(parts.day))} ${parts.month} ${parts.year}`
 }
 
+const icsDate = (d: Date) => d.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '')
+const icsText = (s: string) => s.replace(/[\\,;]/g, (m) => `\\${m}`).replace(/\n/g, '\\n')
+
+/** A calendar file (works with Google Calendar, Apple Calendar and Outlook). */
+function calendarHref(event: EventItem) {
+  const start = new Date(event.startsAt)
+  const end = new Date(start.getTime() + DEFAULT_DURATION_MS)
+  const lines = [
+    'BEGIN:VCALENDAR',
+    'VERSION:2.0',
+    'PRODID:-//Okwudor//Events//EN',
+    'BEGIN:VEVENT',
+    `UID:${stegaClean(event._id)}@okwudor`,
+    `DTSTAMP:${icsDate(start)}`,
+    `DTSTART:${icsDate(start)}`,
+    `DTEND:${icsDate(end)}`,
+    `SUMMARY:${icsText(stegaClean(event.title) || 'Okwudor event')}`,
+    `LOCATION:${icsText(stegaClean(event.location) || 'Okwudor, Njaba LGA, Imo State, Nigeria')}`,
+    'END:VEVENT',
+    'END:VCALENDAR',
+  ]
+  return `data:text/calendar;charset=utf-8,${encodeURIComponent(lines.join('\r\n'))}`
+}
+
+function fileName(event: EventItem) {
+  return `${(stegaClean(event.title) || 'event').toLowerCase().replace(/[^a-z0-9]+/g, '-')}.ics`
+}
+
 /**
  * The server already only sends upcoming events. This also hides events that have passed
  * since the page was cached, so a stale page never lists an old event.
+ *
+ * - `cards` (home page): separate cards, "Learn More" goes to the Events page.
+ * - `table` (Events page): one card with column headings, button adds the event to a calendar.
  */
 export function EventList({
   events,
   emptyText,
-  learnMoreHref = '/events',
+  variant = 'cards',
 }: {
   events: EventItem[]
   emptyText?: string
-  learnMoreHref?: string
+  variant?: 'cards' | 'table'
 }) {
   const now = useNow()
   const visible = now === null ? events : events.filter((e) => new Date(e.startsAt).getTime() + GRACE_MS > now)
@@ -60,29 +93,44 @@ export function EventList({
     )
   }
 
+  const row = 'grid gap-4 p-5 md:grid-cols-[11.5rem_1fr_auto] md:items-center md:gap-6 md:px-6 md:py-[1.375rem]'
+
+  const items = visible.map((event) => (
+    <li key={event._id} className={variant === 'cards' ? `${row} rounded-xl border border-line bg-white` : row}>
+      <p className="flex items-center gap-2.5 text-base font-semibold text-ink">
+        <Clock className="size-[1.125rem]" strokeWidth={2} aria-hidden />
+        <time dateTime={event.startsAt}>{formatEventTime(event.startsAt)}</time>
+      </p>
+      <div>
+        <h3 className="text-[0.9375rem] font-semibold text-ink">{event.title}</h3>
+        <p className="mt-1 text-[0.9375rem] text-body">
+          {formatEventDate(event.startsAt)}
+          {event.location ? ` · ${event.location}` : ''}
+        </p>
+      </div>
+      {variant === 'cards' ? (
+        <Link href="/events" className="btn btn-primary min-h-11 w-full px-5 text-sm md:w-auto">
+          Learn More
+        </Link>
+      ) : (
+        <a href={calendarHref(event)} download={fileName(event)} className="btn btn-primary min-h-11 w-full px-5 text-sm md:w-auto">
+          <CalendarPlus className="size-4" aria-hidden />
+          Add to Calendar
+        </a>
+      )}
+    </li>
+  ))
+
+  if (variant === 'cards') return <ul className="space-y-3.5">{items}</ul>
+
   return (
-    <ul className="space-y-3.5">
-      {visible.map((event) => (
-        <li
-          key={event._id}
-          className="grid gap-4 rounded-xl border border-line bg-white p-5 md:grid-cols-[11.5rem_1fr_auto] md:items-center md:gap-6 md:py-[1.375rem] md:pr-6 md:pl-6"
-        >
-          <p className="flex items-center gap-2.5 text-base font-semibold text-ink">
-            <Clock className="size-[1.125rem] text-ink" strokeWidth={2} aria-hidden />
-            <time dateTime={event.startsAt}>{formatEventTime(event.startsAt)}</time>
-          </p>
-          <div>
-            <h3 className="text-[0.9375rem] font-semibold text-ink">{event.title}</h3>
-            <p className="mt-1 text-[0.9375rem] text-body">
-              {formatEventDate(event.startsAt)}
-              {event.location ? ` · ${event.location}` : ''}
-            </p>
-          </div>
-          <Link href={learnMoreHref} className="btn btn-primary min-h-11 w-full px-5 text-sm md:w-auto">
-            Learn More
-          </Link>
-        </li>
-      ))}
-    </ul>
+    <div className="overflow-hidden rounded-xl border border-line bg-white">
+      <div className="hidden grid-cols-[11.5rem_1fr_auto] gap-6 border-b border-line bg-[#f7f7fb] px-6 py-3 text-[0.6875rem] font-semibold tracking-[0.12em] text-body uppercase md:grid">
+        <span>Time</span>
+        <span>Day</span>
+        <span className="text-right">Add to calendar</span>
+      </div>
+      <ul className="divide-y divide-line">{items}</ul>
+    </div>
   )
 }

@@ -280,6 +280,7 @@ export const notFoundPage = defineType({
     card('events', 'Card 1 (goes to Events)', [text('buttonLabel', 'Button text', {max: 24})]),
     card('faqs', 'Card 2 (goes to FAQs)', [text('buttonLabel', 'Button text', {max: 24})]),
     card('resources', 'Card 3 (goes to Resources)', [text('buttonLabel', 'Button text', {max: 24})]),
+    paragraph('note', 'Note at the bottom', {max: 160}),
   ],
   preview: {prepare: () => ({title: 'Page not found (404)'})},
 })

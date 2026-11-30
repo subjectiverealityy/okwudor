@@ -54,3 +54,97 @@ export interface EventItem {
 }
 
 export type RichText = PortableTextBlock[]
+
+interface DocBase {
+  _id: string
+  _type: string
+}
+
+export interface SectionHeader {
+  eyebrow?: string
+  heading?: string
+}
+
+export interface Person {
+  _key: string
+  name?: string
+  role?: string
+}
+
+export interface EventsPage extends DocBase {
+  hero?: {heading?: string; intro?: string; directionsLink?: string}
+  emptyText?: string
+  directions?: SectionHeader & {body?: RichText; town?: string; lga?: string; state?: string}
+}
+
+export interface FaqItem extends DocBase {
+  question?: string
+  answer?: RichText
+}
+
+export interface FaqPage extends DocBase {
+  heading?: string
+  intro?: string
+  listHeading?: string
+}
+
+export interface AboutPage extends DocBase {
+  hero?: SectionHeader & {motto?: Card; vision?: Card; mission?: Card}
+  story?: SectionHeader & {body?: RichText}
+  structure?: SectionHeader & {
+    intro?: string
+    zonesHeading?: string
+    zones?: {_key: string; name?: string; villagesTitle?: string; villages?: string}[]
+  }
+  notablePeople?: SectionHeader & {intro?: string; people?: {_key: string; name?: string; achievement?: string}[]}
+}
+
+export interface LeadershipPage extends DocBase {
+  hero?: SectionHeader & {process?: Card; past?: Card}
+  officers?: SectionHeader & {people?: Person[]}
+  committees?: SectionHeader & {intro?: string; list?: {_key: string; name?: string; members?: Person[]}[]}
+  ugoeze?: SectionHeader & {card?: Card}
+  lolos?: SectionHeader & {people?: Person[]}
+  assembly?: SectionHeader & {people?: Person[]; body?: RichText}
+  visit?: {heading?: string; text?: string; eventsButton?: string; faqButton?: string}
+}
+
+export type ResourceCard = SectionHeader & {body?: RichText; buttonLabel?: string}
+
+export interface ResourcesPage extends DocBase {
+  hero?: SectionHeader & {intro?: string; contactHeading?: string; phone?: string; email?: string}
+  projects?: ResourceCard
+  institutions?: ResourceCard
+  infrastructure?: ResourceCard
+  constitution?: ResourceCard
+}
+
+export interface GalleryPhoto extends DocBase {
+  caption?: string
+  category?: string
+  image?: SanityImage
+}
+
+export interface PostSummary extends DocBase {
+  title?: string
+  slug: string
+  publishedAt?: string
+}
+
+export interface Post extends PostSummary {
+  excerpt?: string
+  body?: RichText
+  older?: {title?: string; slug: string} | null
+  newer?: {title?: string; slug: string} | null
+}
+
+export interface NotFoundPage extends DocBase, SectionHeader {
+  text?: string
+  homeButton?: string
+  eventsButton?: string
+  helpfulHeading?: string
+  note?: string
+  events?: Card & {buttonLabel?: string}
+  faqs?: Card & {buttonLabel?: string}
+  resources?: Card & {buttonLabel?: string}
+}

@@ -3,6 +3,8 @@
  * `images` lists the Framer image files; `buildDocuments` receives their Sanity asset IDs.
  */
 
+import {pageDocuments} from './seed-pages.mjs'
+
 const FRAMER = 'https://framerusercontent.com/images/'
 
 export const images = {
@@ -130,5 +132,6 @@ export function buildDocuments(assets) {
         caption: g.caption || undefined,
         category: g.category,
       })),
+    ...pageDocuments(),
   ]
 }

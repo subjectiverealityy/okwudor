@@ -15,6 +15,10 @@ Next.js 16 + Sanity, hosted on Netlify. The client edits text and images in the 
 5. **Import the Framer content and images:** `npm run seed`. It's safe to re-run, because it only creates what's missing. `npm run seed -- --force` resets the seeded documents to the original Framer content. Afterwards, delete the Editor token from Sanity and from `.env.local`.
 6. **Run it:** `npm run dev`, then open http://localhost:3000 and http://localhost:3000/studio.
 
+## Updating to a new version of the code
+
+Copy the new files over the project, keeping your `.env.local`. Run `npm install`, then `npm run seed` with an Editor token. The seed only adds documents that don't exist yet, so new pages get their starting content and nothing that's already been edited is overwritten.
+
 ## Deploy to Netlify
 
 1. Push the repo to GitHub, then in Netlify choose **Add new project → Import from Git**. Netlify detects Next.js automatically.
@@ -45,7 +49,7 @@ Note: Sanity's free plan has no custom roles. The lock comes from the schema and
 ## Structure
 
 ```
-src/app/(site)/        website pages (home done; other pages next)
+src/app/(site)/        website pages
 src/app/studio/        embedded Sanity Studio
 src/app/api/draft-mode/ enable/disable preview for visual editing
 src/components/        header, footer, event list, images
