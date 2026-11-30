@@ -1,0 +1,83 @@
+@import "tailwindcss";
+
+/* Design tokens from the Framer project. These are the only colours the site uses. */
+@theme {
+  --color-primary: rgb(41 51 119);
+  --color-mint: rgb(123 162 214);
+  --color-ink: rgb(52 63 82);
+  --color-body: rgb(96 105 123);
+  --color-surface: rgb(252 252 253);
+  --color-surface-alt: rgb(240 240 248);
+  --color-chip: #e7e8f2;
+  --color-line: rgb(52 63 82 / 0.12);
+
+  --font-sans: var(--font-figtree), ui-sans-serif, system-ui, sans-serif;
+
+  --container-site: 1080px;
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    @apply bg-white font-sans text-ink;
+  }
+}
+
+@utility container-site {
+  margin-inline: auto;
+  width: 100%;
+  max-width: calc(var(--container-site) + 2 * 1.25rem);
+  padding-inline: 1.25rem;
+
+  @media (width >= 48rem) {
+    max-width: calc(var(--container-site) + 2 * 2.5rem);
+    padding-inline: 2.5rem;
+  }
+}
+
+@utility eyebrow {
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-primary);
+}
+
+@utility btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 3rem;
+  padding-inline: 1.5rem;
+  border-radius: 0.5rem;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: center;
+  transition:
+    background-color 150ms,
+    border-color 150ms,
+    color 150ms;
+}
+
+@utility btn-primary {
+  background-color: var(--color-primary);
+  color: white;
+  &:hover {
+    background-color: color-mix(in srgb, var(--color-primary) 88%, black);
+  }
+}
+
+@utility btn-outline {
+  background-color: white;
+  color: var(--color-ink);
+  border: 1px solid var(--color-line);
+  &:hover {
+    border-color: color-mix(in srgb, var(--color-primary) 40%, transparent);
+  }
+}
