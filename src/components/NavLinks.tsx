@@ -72,7 +72,7 @@ export function MobileNav({donate}: {donate: ReactNode}) {
       {open && (
         <div
           id="mobile-menu"
-          className="absolute inset-x-0 top-full border-t border-line bg-white shadow-[0_12px_24px_-12px_rgb(52_63_82/0.25)]"
+          className="absolute inset-x-0 top-full border-t border-line bg-surface-alt shadow-[0_12px_24px_-12px_rgb(52_63_82/0.25)]"
         >
           <nav aria-label="Main" className="container-site py-4">
             <ul className="flex flex-col">

@@ -2,7 +2,6 @@ import {BookIcon} from '@sanity/icons/Book'
 import {CalendarIcon} from '@sanity/icons/Calendar'
 import {CogIcon} from '@sanity/icons/Cog'
 import {DocumentsIcon} from '@sanity/icons/Documents'
-import {HelpCircleIcon} from '@sanity/icons/HelpCircle'
 import {HomeIcon} from '@sanity/icons/Home'
 import {ImagesIcon} from '@sanity/icons/Images'
 import {InfoOutlineIcon} from '@sanity/icons/InfoOutline'
@@ -58,25 +57,60 @@ export const homePage = defineType({
   icon: HomeIcon,
   fields: [
     group('hero', 'Top section', [
-      text('intro', 'Intro line', {required: true, max: 50}),
+      text('intro', 'Line above the big title', {required: true, max: 50}),
       text('title', 'Big title', {required: true, max: 24}),
-      text('motto', 'Motto line', {max: 80}),
+      text('outro', 'Line under the big title', {max: 50}),
       image('image', 'Photo', {required: true}),
-      text('faqButton', 'First button text (goes to FAQs)', {max: 32}),
-      text('galleryButton', 'Second button text (goes to Gallery)', {max: 32}),
+      // Stored as `galleryButton` (its original target) so the text already entered is kept.
+      text('galleryButton', 'First button text (goes to Events)', {max: 32}),
+      text('aboutButton', 'Second button text (goes to About)', {max: 32}),
     ]),
+    group(
+      'about',
+      'About teaser section',
+      [
+        text('eyebrow', 'Small label above the heading', {max: 40}),
+        text('heading', 'Heading', {max: 60}),
+        paragraph('text', 'Text', {max: 240}),
+        text('buttonLabel', 'Button text (goes to About)', {max: 24}),
+      ],
+      'The zone and village numbers come from the About page. Leave the heading empty to hide this section.',
+    ),
     group('events', 'Upcoming events section', [
       ...sectionHeader(),
       text('viewAllButton', '"View all" button text', {max: 24}),
       paragraph('emptyText', 'Text when there are no upcoming events', {max: 140}),
     ], 'The events themselves come from the Events list.'),
+    group('gallery', 'Gallery preview section', [
+      text('eyebrow', 'Small label above the heading', {max: 40}),
+      text('heading', 'Heading', {max: 60}),
+      text('buttonLabel', 'Button text (goes to Gallery)', {max: 24}),
+      defineField({
+        name: 'photos',
+        title: 'Photos',
+        description: 'Pick up to 6 photos from Gallery photos. Drag to reorder. Leave empty to hide this section.',
+        type: 'array',
+        of: [defineArrayMember({type: 'reference', to: [{type: 'galleryImage'}]})],
+        validation: (rule) => rule.max(6).unique(),
+      }),
+    ]),
+    group(
+      'blog',
+      'Latest blog posts section',
+      [
+        text('eyebrow', 'Small label above the heading', {max: 40}),
+        text('heading', 'Heading', {max: 60}),
+        text('buttonLabel', 'Button text (goes to Blog)', {max: 24}),
+      ],
+      'The 3 newest posts are shown automatically. Leave the heading empty to hide this section.',
+    ),
     group('guide', 'Website guide section', [
       ...sectionHeader(),
       text('linkLabel', 'Card link text', {max: 20}),
       card('leadership', 'Card 1 (goes to Leadership)'),
-      card('faqs', 'Card 2 (goes to FAQs)'),
-      card('about', 'Card 3 (goes to About)'),
-      card('resources', 'Card 4 (goes to Resources)'),
+      card('about', 'Card 2 (goes to About)'),
+      card('resources', 'Card 3 (goes to Resources)'),
+      card('gallery', 'Card 4 (goes to Gallery)'),
     ]),
   ],
   preview: {prepare: () => ({title: 'Home page'})},
@@ -94,7 +128,7 @@ export const eventsPage = defineType({
       text('directionsLink', 'Directions link text', {max: 24}),
     ]),
     paragraph('emptyText', 'Text when there are no upcoming events', {max: 140}),
-    group('directions', 'Directions section', [
+    group('directions', 'Directions section (shown on the home page)', [
       ...sectionHeader(),
       richText('body', 'Text'),
       text('town', 'Town'),
@@ -105,19 +139,6 @@ export const eventsPage = defineType({
   preview: {prepare: () => ({title: 'Events page'})},
 })
 
-export const faqPage = defineType({
-  name: 'faqPage',
-  title: 'FAQs page',
-  type: 'document',
-  icon: HelpCircleIcon,
-  fields: [
-    text('heading', 'Heading', {required: true, max: 60}),
-    paragraph('intro', 'Intro text', {max: 200}),
-    text('listHeading', 'Heading above the questions', {max: 40}),
-  ],
-  preview: {prepare: () => ({title: 'FAQs page'})},
-})
-
 export const aboutPage = defineType({
   name: 'aboutPage',
   title: 'About page',
@@ -126,6 +147,7 @@ export const aboutPage = defineType({
   fields: [
     group('hero', 'Top section', [
       ...sectionHeader({headingMax: 40}),
+      image('image', 'Photo', {description: 'Shown under the heading, uncropped.'}),
       card('motto', 'Motto card'),
       card('vision', 'Vision card'),
       card('mission', 'Mission card'),
@@ -138,6 +160,7 @@ export const aboutPage = defineType({
       defineField({
         name: 'zones',
         title: 'Zones',
+        description: 'The zone and village numbers shown on the page are counted from this list.',
         type: 'array',
         of: [
           defineArrayMember({
@@ -174,6 +197,8 @@ export const aboutPage = defineType({
   preview: {prepare: () => ({title: 'About page'})},
 })
 
+const PORTRAIT_NOTE = 'Shown on the right of the section. Click "Edit hotspot" and drag it onto the face so it stays in view.'
+
 export const leadershipPage = defineType({
   name: 'leadershipPage',
   title: 'Leadership page',
@@ -182,12 +207,13 @@ export const leadershipPage = defineType({
   fields: [
     group('hero', 'Top section', [
       ...sectionHeader({headingMax: 50}),
+      image('portrait', 'Portrait photo', {description: PORTRAIT_NOTE}),
       card('process', 'First card'),
       card('past', 'Second card'),
     ]),
     group('officers', 'Current officers section', [...sectionHeader(), peopleList('people', 'Officers')]),
     group('committees', 'Committees section', [
-      ...sectionHeader(),
+      text('eyebrow', 'Subheading', {max: 40}),
       paragraph('intro', 'Intro text', {max: 300}),
       defineField({
         name: 'list',
@@ -203,8 +229,15 @@ export const leadershipPage = defineType({
         ],
       }),
     ]),
-    group('ugoeze', 'Ugoeze section', [...sectionHeader(), card('card', 'Card')]),
-    group('lolos', 'Lolos Association officers', [...sectionHeader(), peopleList('people', 'Officers')]),
+    group('ugoeze', 'Ugoeze section', [
+      ...sectionHeader(),
+      image('portrait', 'Portrait photo', {description: PORTRAIT_NOTE}),
+    ]),
+    group('lolos', 'Lolos Association section', [
+      ...sectionHeader(),
+      paragraph('text', 'Text', {rows: 5, max: 600}),
+      peopleList('people', 'Officers'),
+    ]),
     group('assembly', 'Peoples Assembly section', [
       ...sectionHeader(),
       peopleList('people', 'Officers'),
@@ -213,8 +246,7 @@ export const leadershipPage = defineType({
     group('visit', 'Visit section', [
       text('heading', 'Heading', {required: true, max: 40}),
       paragraph('text', 'Text', {max: 240}),
-      text('eventsButton', 'First button text (goes to Events)', {max: 28}),
-      text('faqButton', 'Second button text (goes to FAQs)', {max: 28}),
+      text('eventsButton', 'Button text (goes to Events)', {max: 28}),
     ]),
   ],
   preview: {prepare: () => ({title: 'Leadership page'})},
@@ -278,8 +310,7 @@ export const notFoundPage = defineType({
     text('eventsButton', 'Second button text (goes to Events)', {max: 24}),
     text('helpfulHeading', 'Heading above the cards', {max: 40}),
     card('events', 'Card 1 (goes to Events)', [text('buttonLabel', 'Button text', {max: 24})]),
-    card('faqs', 'Card 2 (goes to FAQs)', [text('buttonLabel', 'Button text', {max: 24})]),
-    card('resources', 'Card 3 (goes to Resources)', [text('buttonLabel', 'Button text', {max: 24})]),
+    card('resources', 'Card 2 (goes to Resources)', [text('buttonLabel', 'Button text', {max: 24})]),
     paragraph('note', 'Note at the bottom', {max: 160}),
   ],
   preview: {prepare: () => ({title: 'Page not found (404)'})},

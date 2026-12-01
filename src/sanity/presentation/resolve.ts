@@ -5,7 +5,6 @@ export const resolve: PresentationPluginOptions['resolve'] = {
   mainDocuments: defineDocuments([
     {route: '/', filter: `_id == "homePage"`},
     {route: '/events', filter: `_id == "eventsPage"`},
-    {route: '/faqs', filter: `_id == "faqPage"`},
     {route: '/about', filter: `_id == "aboutPage"`},
     {route: '/leadership', filter: `_id == "leadershipPage"`},
     {route: '/resources', filter: `_id == "resourcesPage"`},
@@ -29,14 +28,27 @@ export const resolve: PresentationPluginOptions['resolve'] = {
         message: doc?.title ? undefined : 'Untitled event',
       }),
     }),
-    eventsPage: defineLocations({locations: [{title: 'Events', href: '/events'}]}),
-    faqPage: defineLocations({locations: [{title: 'FAQs', href: '/faqs'}]}),
-    faq: defineLocations({locations: [{title: 'FAQs', href: '/faqs'}]}),
-    aboutPage: defineLocations({locations: [{title: 'About', href: '/about'}]}),
+    eventsPage: defineLocations({
+      locations: [
+        {title: 'Events', href: '/events'},
+        {title: 'Home (directions section)', href: '/'},
+      ],
+    }),
+    aboutPage: defineLocations({
+      locations: [
+        {title: 'About', href: '/about'},
+        {title: 'Home (zone and village numbers)', href: '/'},
+      ],
+    }),
     leadershipPage: defineLocations({locations: [{title: 'Leadership', href: '/leadership'}]}),
     resourcesPage: defineLocations({locations: [{title: 'Resources', href: '/resources'}]}),
     galleryPage: defineLocations({locations: [{title: 'Gallery', href: '/gallery'}]}),
-    galleryImage: defineLocations({locations: [{title: 'Gallery', href: '/gallery'}]}),
+    galleryImage: defineLocations({
+      locations: [
+        {title: 'Gallery', href: '/gallery'},
+        {title: 'Home (if picked for the preview)', href: '/'},
+      ],
+    }),
     blogPage: defineLocations({locations: [{title: 'Blog', href: '/blog'}]}),
     post: defineLocations({
       select: {title: 'title', slug: 'slug.current'},

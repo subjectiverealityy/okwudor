@@ -1,10 +1,9 @@
-import {event, faq, galleryImage, post} from './documents'
+import {event, galleryImage, post} from './documents'
 import {postBody, simpleRichText} from './objects/richText'
 import {
   aboutPage,
   blogPage,
   eventsPage,
-  faqPage,
   galleryPage,
   homePage,
   leadershipPage,
@@ -17,7 +16,6 @@ import {
 export const SINGLETONS = [
   {type: 'homePage', title: 'Home'},
   {type: 'eventsPage', title: 'Events'},
-  {type: 'faqPage', title: 'FAQs'},
   {type: 'aboutPage', title: 'About'},
   {type: 'leadershipPage', title: 'Leadership'},
   {type: 'resourcesPage', title: 'Resources'},
@@ -37,7 +35,6 @@ export const schemaTypes = [
   siteSettings,
   homePage,
   eventsPage,
-  faqPage,
   aboutPage,
   leadershipPage,
   resourcesPage,
@@ -48,5 +45,4 @@ export const schemaTypes = [
   event,
   post,
   galleryImage,
-  faq,
 ]

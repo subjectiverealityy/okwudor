@@ -1,6 +1,6 @@
 /**
  * Copy for the inner pages, taken from the Framer site. Obvious typos are fixed; template
- * placeholder text (FAQ questions, notable people, repeated card text) is left out or marked.
+ * placeholder text (notable people, repeated card text) is left out or marked.
  */
 
 let n = 0
@@ -55,13 +55,6 @@ export const pageDocuments = () => [
       lga: 'Njaba',
       state: 'Imo',
     },
-  },
-  {
-    _id: 'faqPage',
-    _type: 'faqPage',
-    heading: 'What is the purpose of this website?',
-    intro: 'This website serves as a central hub for all things Okwudor. Read answers to FAQs below.',
-    listHeading: 'Frequently Asked Questions',
   },
   {
     _id: 'aboutPage',
@@ -154,7 +147,6 @@ export const pageDocuments = () => [
     },
     committees: {
       eyebrow: 'Committee Leaders',
-      heading: 'Obi of Okwudor-in-Council',
       intro:
         'The Obi of Okwudor-in-Council has nine committees with Chairmen, Alternate Chairmen and Vice Chairmen appointed by the Obi. The current leaders of the Committees are:',
       list: [
@@ -181,14 +173,11 @@ export const pageDocuments = () => [
     ugoeze: {
       eyebrow: 'The Ugoeze of Okwudor',
       heading: 'Ugoeze Barr. Ngozi Iheoma Onuora',
-      card: {
-        title: 'Obi of Okwudor-in-Council Lolos Association',
-        text: 'This body is for the wives of the members of the Obi of Okwudor-in-Council. The Ugoeze of Okwudor, Ugoeze Barr. Ngozi Iheoma Onuora, is the leader of the Lolos. The Association has its own executives and committees similar to the ones for the men. The Association, apart from supporting the men, plays very important roles in the development of Okwudor and imparting moral values, especially on women, youths and children.',
-      },
     },
     lolos: {
       eyebrow: 'Current Officers',
       heading: 'Obi of Okwudor-in-Council Lolos Association',
+      text: 'This body is for the wives of the members of the Obi of Okwudor-in-Council. The Ugoeze of Okwudor, Ugoeze Barr. Ngozi Iheoma Onuora, is the leader of the Lolos. The Association has its own executives and committees similar to the ones for the men. The Association, apart from supporting the men, plays very important roles in the development of Okwudor and imparting moral values, especially on women, youths and children.',
       people: people(['Lolo Dr. Oyinye Uzonwune', 'Chairperson']),
     },
     assembly: {
@@ -201,9 +190,8 @@ export const pageDocuments = () => [
     },
     visit: {
       heading: 'Visit Okwudor',
-      text: 'The best way to get to know our community is to visit. Arrive with an open mind, grab some palm wine and our famous cashews, and get to know our people.',
+      text: 'The best way to get to know our community is to visit our town. Arrive with an open mind, grab some palm wine and our famous cashews, and get to know our people.',
       eventsButton: 'See Upcoming Events',
-      faqButton: 'FAQs',
     },
   },
   {
@@ -254,7 +242,6 @@ export const pageDocuments = () => [
     eventsButton: 'See upcoming events',
     helpfulHeading: 'Helpful places to start',
     events: {title: 'Events', text: 'See upcoming meetings and events in Okwudor.', buttonLabel: 'View events'},
-    faqs: {title: 'New here?', text: 'Read answers to common questions about Okwudor and this website.', buttonLabel: 'Read FAQs'},
     resources: {title: 'Resources', text: 'Community projects, institutions, donations and our constitution.', buttonLabel: 'View resources'},
   },
 ]

@@ -32,7 +32,7 @@ Published changes reach the live site without a rebuild, through Sanity Live. Vi
 In sanity.io/manage → **Members**, invite the client with the **Editor** role (not Administrator). They log in at `yoursite.com/studio`:
 
 - **Edit the website** (Presentation tool): the site with click-to-edit overlays. They click any text or image, change it in the side panel, then press **Publish**.
-- **Content:** the same content as a list (pages, events, blog posts, gallery photos, FAQs).
+- **Content:** the same content as a list (pages, events, blog posts, gallery photos).
 
 ## How the design is locked
 

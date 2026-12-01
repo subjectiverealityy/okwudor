@@ -20,7 +20,7 @@ export function Header({settings, editing}: {settings: SiteSettings | null; edit
   ) : null
 
   return (
-    <header className="sticky top-0 z-40 bg-white">
+    <header className="sticky top-0 z-40 border-b border-primary bg-surface-alt">
       <div className="relative">
         <div className="mx-auto flex h-[4.5rem] max-w-[90rem] items-center justify-between gap-6 px-5 md:px-8 lg:h-[6.25rem] lg:px-9">
           <Link href="/" className="flex shrink-0 items-center gap-3" aria-label={`${settings?.siteName ?? 'Okwudor'} home`}>

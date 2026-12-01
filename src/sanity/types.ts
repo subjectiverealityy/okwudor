@@ -28,20 +28,26 @@ export interface HomePage {
   hero?: {
     intro?: string
     title?: string
-    motto?: string
+    outro?: string
     image?: SanityImage
-    faqButton?: string
     galleryButton?: string
+    aboutButton?: string
   }
   events?: {eyebrow?: string; heading?: string; viewAllButton?: string; emptyText?: string}
+  gallery?: {eyebrow?: string; heading?: string; buttonLabel?: string; photos?: (GalleryPhoto | null)[]}
+  blog?: {eyebrow?: string; heading?: string; buttonLabel?: string}
+  about?: {eyebrow?: string; heading?: string; text?: string; buttonLabel?: string}
+  aboutZones?: {villages?: string}[] | null
+  directions?: EventsPage['directions'] | null
+  latestPosts?: (PostSummary & {excerpt?: string})[]
   guide?: {
     eyebrow?: string
     heading?: string
     linkLabel?: string
     leadership?: Card
-    faqs?: Card
     about?: Card
     resources?: Card
+    gallery?: Card
   }
 }
 
@@ -51,6 +57,7 @@ export interface EventItem {
   title?: string
   startsAt: string
   location?: string
+  postSlug?: string | null
 }
 
 export type RichText = PortableTextBlock[]
@@ -77,19 +84,8 @@ export interface EventsPage extends DocBase {
   directions?: SectionHeader & {body?: RichText; town?: string; lga?: string; state?: string}
 }
 
-export interface FaqItem extends DocBase {
-  question?: string
-  answer?: RichText
-}
-
-export interface FaqPage extends DocBase {
-  heading?: string
-  intro?: string
-  listHeading?: string
-}
-
 export interface AboutPage extends DocBase {
-  hero?: SectionHeader & {motto?: Card; vision?: Card; mission?: Card}
+  hero?: SectionHeader & {image?: SanityImage; motto?: Card; vision?: Card; mission?: Card}
   story?: SectionHeader & {body?: RichText}
   structure?: SectionHeader & {
     intro?: string
@@ -100,13 +96,13 @@ export interface AboutPage extends DocBase {
 }
 
 export interface LeadershipPage extends DocBase {
-  hero?: SectionHeader & {process?: Card; past?: Card}
+  hero?: SectionHeader & {portrait?: SanityImage; process?: Card; past?: Card}
   officers?: SectionHeader & {people?: Person[]}
-  committees?: SectionHeader & {intro?: string; list?: {_key: string; name?: string; members?: Person[]}[]}
-  ugoeze?: SectionHeader & {card?: Card}
-  lolos?: SectionHeader & {people?: Person[]}
+  committees?: {eyebrow?: string; intro?: string; list?: {_key: string; name?: string; members?: Person[]}[]}
+  ugoeze?: SectionHeader & {portrait?: SanityImage}
+  lolos?: SectionHeader & {text?: string; people?: Person[]}
   assembly?: SectionHeader & {people?: Person[]; body?: RichText}
-  visit?: {heading?: string; text?: string; eventsButton?: string; faqButton?: string}
+  visit?: {heading?: string; text?: string; eventsButton?: string}
 }
 
 export type ResourceCard = SectionHeader & {body?: RichText; buttonLabel?: string}
@@ -145,6 +141,5 @@ export interface NotFoundPage extends DocBase, SectionHeader {
   helpfulHeading?: string
   note?: string
   events?: Card & {buttonLabel?: string}
-  faqs?: Card & {buttonLabel?: string}
   resources?: Card & {buttonLabel?: string}
 }

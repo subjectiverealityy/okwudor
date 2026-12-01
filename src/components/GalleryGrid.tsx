@@ -13,16 +13,12 @@ const TABS = [
   {value: 'leadership', label: 'Leadership'},
   {value: 'events', label: 'Events'},
   {value: 'others', label: 'Others'},
-  {value: 'latest', label: 'Latest'},
 ] as const
-
-const LATEST_COUNT = 12
 
 export function GalleryGrid({photos}: {photos: GalleryPhoto[]}) {
   const [tab, setTab] = useState<(typeof TABS)[number]['value']>('education')
 
-  // `photos` arrive newest first, so "Latest" is just the first few.
-  const shown = tab === 'latest' ? photos.slice(0, LATEST_COUNT) : photos.filter((p) => stegaClean(p.category) === tab)
+  const shown = photos.filter((p) => stegaClean(p.category) === tab)
 
   return (
     <div className="rounded-2xl bg-surface-alt p-4 sm:p-6 md:p-8">
@@ -49,7 +45,7 @@ export function GalleryGrid({photos}: {photos: GalleryPhoto[]}) {
             {shown.map((p) => (
               <li key={p._id} className="flex flex-col rounded-xl bg-chip/70 p-3 sm:p-5">
                 <div className="relative aspect-[4/3] overflow-hidden rounded-sm bg-chip">
-                  <SanityImage image={p.image} fill sizes="(min-width: 768px) 260px, 45vw" className="object-cover" />
+                  <SanityImage image={p.image} fill sizes="(min-width: 768px) 260px, 45vw" className="object-contain" />
                 </div>
                 {p.caption && (
                   <p className="mt-3 text-center text-[0.8125rem] leading-snug font-medium text-ink sm:mt-4">{p.caption}</p>

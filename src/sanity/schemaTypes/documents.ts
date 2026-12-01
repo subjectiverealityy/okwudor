@@ -1,6 +1,5 @@
 import {CalendarIcon} from '@sanity/icons/Calendar'
 import {DocumentTextIcon} from '@sanity/icons/DocumentText'
-import {HelpCircleIcon} from '@sanity/icons/HelpCircle'
 import {ImageIcon} from '@sanity/icons/Image'
 import {defineField, defineType} from 'sanity'
 
@@ -25,6 +24,13 @@ export const event = defineType({
     }),
     text('location', 'Location'),
     paragraph('details', 'Details', {rows: 4}),
+    defineField({
+      name: 'post',
+      title: 'Blog post',
+      type: 'reference',
+      to: [{type: 'post'}],
+      description: 'The "Learn More" button on the home page opens this post. Leave empty to hide the button.',
+    }),
   ],
   orderings: [{title: 'Date', name: 'startsAtAsc', by: [{field: 'startsAt', direction: 'asc'}]}],
   preview: {
@@ -98,24 +104,4 @@ export const galleryImage = defineType({
       media,
     }),
   },
-})
-
-export const faq = defineType({
-  name: 'faq',
-  title: 'FAQ',
-  type: 'document',
-  icon: HelpCircleIcon,
-  fields: [
-    text('question', 'Question', {required: true, max: 120}),
-    defineField({name: 'answer', title: 'Answer', type: 'simpleRichText'}),
-    defineField({
-      name: 'order',
-      title: 'Position',
-      type: 'number',
-      description: 'Lower numbers show first.',
-      initialValue: 10,
-    }),
-  ],
-  orderings: [{title: 'Position', name: 'orderAsc', by: [{field: 'order', direction: 'asc'}]}],
-  preview: {select: {title: 'question'}},
 })

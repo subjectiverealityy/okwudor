@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import {BookOpen, CalendarDays, CircleHelp, ShieldCheck, SearchX, type LucideIcon} from 'lucide-react'
+import {BookOpen, CalendarDays, ShieldCheck, SearchX, type LucideIcon} from 'lucide-react'
 
 import {cachedSanity} from '@/sanity/live'
 import {NOT_FOUND_QUERY} from '@/sanity/queries'
@@ -29,7 +29,7 @@ export default async function NotFound() {
                 {page?.homeButton || 'Go home'}
               </Link>
               {page?.eventsButton && (
-                <Link href="/events" className="btn btn-outline">
+                <Link href="/#events" className="btn btn-outline">
                   {page.eventsButton}
                 </Link>
               )}
@@ -42,9 +42,8 @@ export default async function NotFound() {
         <section className="bg-surface-alt">
           <div className="container-site py-14 md:py-20">
             <h2 className="text-[1.75rem] leading-tight font-semibold text-ink md:text-[2.25rem]">{page.helpfulHeading}</h2>
-            <div className="mt-8 grid gap-4 md:grid-cols-3">
-              <HelpCard card={page.events} href="/events" icon={CalendarDays} />
-              <HelpCard card={page.faqs} href="/faqs" icon={CircleHelp} />
+            <div className="mt-8 grid gap-4 md:grid-cols-2">
+              <HelpCard card={page.events} href="/#events" icon={CalendarDays} />
               <HelpCard card={page.resources} href="/resources" icon={BookOpen} />
             </div>
             {page.note && (

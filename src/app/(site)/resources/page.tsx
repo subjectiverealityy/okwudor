@@ -57,8 +57,9 @@ async function Resources({options}: {options: FetchOptions}) {
       <section className="bg-surface">
         <div className="container-site space-y-6 py-16 md:py-20">
           <Resource card={page?.projects} href={donateTarget} />
-          <Resource card={page?.institutions} href="/gallery" />
-          <Resource card={page?.infrastructure} href="/gallery" />
+          {/* "View Our Gallery" buttons switched off for now: pass href="/gallery" to bring them back. */}
+          <Resource card={page?.institutions} href={null} />
+          <Resource card={page?.infrastructure} href={null} />
           <Resource card={page?.constitution} href={null} />
         </div>
       </section>

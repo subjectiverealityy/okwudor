@@ -73,11 +73,13 @@
   }
 }
 
+/* Secondary button: same blue as btn-primary, outlined, so the pair reads as one family. */
 @utility btn-outline {
   background-color: white;
-  color: var(--color-ink);
-  border: 1px solid var(--color-line);
+  color: var(--color-primary);
+  border: 1.5px solid color-mix(in srgb, var(--color-primary) 35%, transparent);
   &:hover {
-    border-color: color-mix(in srgb, var(--color-primary) 40%, transparent);
+    background-color: color-mix(in srgb, var(--color-primary) 6%, white);
+    border-color: var(--color-primary);
   }
 }

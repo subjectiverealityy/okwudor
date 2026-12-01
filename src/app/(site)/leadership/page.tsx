@@ -1,7 +1,7 @@
 import type {Metadata} from 'next'
 import Link from 'next/link'
 
-import {DarkFeature, NumberChip, PeopleList, SectionIntro} from '@/components/blocks'
+import {DarkFeature, PeopleList, SectionIntro} from '@/components/blocks'
 import {RichText} from '@/components/RichText'
 import {cachedSanity, WithFetchOptions, type FetchOptions} from '@/sanity/live'
 import {LEADERSHIP_QUERY} from '@/sanity/queries'
@@ -20,7 +20,13 @@ async function Leadership({options}: {options: FetchOptions}) {
 
   return (
     <>
-      <DarkFeature as="h1" eyebrow={hero?.eyebrow} heading={hero?.heading} cards={[hero?.process, hero?.past]} />
+      <DarkFeature
+        as="h1"
+        eyebrow={hero?.eyebrow}
+        heading={hero?.heading}
+        portrait={hero?.portrait}
+        cards={[hero?.process, hero?.past]}
+      />
 
       {officers?.heading && (
         <section className="bg-white">
@@ -33,44 +39,46 @@ async function Leadership({options}: {options: FetchOptions}) {
         </section>
       )}
 
-      {committees?.heading && (
+      {committees?.list?.length ? (
         <section className="bg-surface-alt">
           <div className="container-site py-16 md:py-20">
-            <SectionIntro eyebrow={committees.eyebrow} heading={committees.heading} />
-            {committees.intro && (
-              <p className="mt-5 max-w-[26rem] text-[0.9375rem] leading-relaxed text-body">{committees.intro}</p>
+            {committees.eyebrow && (
+              <h2 className="text-2xl leading-tight font-semibold text-ink md:text-[1.75rem]">{committees.eyebrow}</h2>
             )}
-            <ol className="mt-10 space-y-8">
-              {(committees.list ?? []).map((c, i) => (
-                <li key={c._key}>
-                  <p className="flex items-center gap-3.5 text-[0.9375rem] text-body italic">
-                    <NumberChip n={i + 1} />
-                    {c.name}
-                  </p>
+            {committees.intro && (
+              <p className="mt-3 max-w-[38rem] text-[0.9375rem] leading-relaxed text-body">{committees.intro}</p>
+            )}
+            <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {committees.list.map((c) => (
+                <li key={c._key} className="rounded-xl bg-white p-6">
+                  <h3 className="text-lg leading-snug font-semibold text-ink">{c.name}</h3>
                   {c.members?.length ? (
-                    <ul className="mt-3 ml-[2.875rem] list-disc space-y-1 pl-4 text-sm text-body marker:text-body/60">
+                    <ul className="mt-4 space-y-3 border-t border-line pt-4">
                       {c.members.map((m) => (
                         <li key={m._key}>
-                          {m.role ? `${m.role} - ` : ''}
-                          <span className="font-semibold text-ink">{m.name}</span>
+                          {m.role && <p className="text-[0.8125rem] text-body">{m.role}</p>}
+                          <p className="text-[0.9375rem] font-semibold text-ink">{m.name}</p>
                         </li>
                       ))}
                     </ul>
                   ) : null}
                 </li>
               ))}
-            </ol>
+            </ul>
           </div>
         </section>
-      )}
+      ) : null}
 
-      {ugoeze?.heading && <DarkFeature eyebrow={ugoeze.eyebrow} heading={ugoeze.heading} cards={[ugoeze.card]} />}
+      {ugoeze?.heading && (
+        <DarkFeature eyebrow={ugoeze.eyebrow} heading={ugoeze.heading} portrait={ugoeze.portrait} cards={[]} />
+      )}
 
       {lolos?.heading && (
         <section className="bg-white">
           <div className="container-site py-16 md:py-20">
             <div className="mx-auto max-w-[47.5rem]">
               <SectionIntro eyebrow={lolos.eyebrow} heading={lolos.heading} />
+              {lolos.text && <p className="mt-5 text-[0.9375rem] leading-relaxed text-body">{lolos.text}</p>}
               <PeopleList people={lolos.people} className="mt-6 text-[1.0625rem] text-body" />
             </div>
           </div>
@@ -80,10 +88,10 @@ async function Leadership({options}: {options: FetchOptions}) {
       {assembly?.heading && (
         <section className="bg-surface-alt">
           <div className="container-site py-16 md:py-20">
-            <div className="max-w-[40rem]">
+            <div className="mx-auto max-w-[47.5rem]">
               <SectionIntro eyebrow={assembly.eyebrow} heading={assembly.heading} />
-              <PeopleList people={assembly.people} className="mt-5 text-[0.9375rem] text-body" />
-              <RichText value={assembly.body} className="mt-6 text-[0.9375rem] leading-relaxed text-body" />
+              <RichText value={assembly.body} className="mt-5 text-[0.9375rem] leading-relaxed text-body" />
+              <PeopleList people={assembly.people} className="mt-6 text-[1.0625rem] text-body" />
             </div>
           </div>
         </section>
@@ -96,13 +104,8 @@ async function Leadership({options}: {options: FetchOptions}) {
             {visit.text && <p className="mx-auto mt-4 max-w-[38rem] text-[0.9375rem] leading-relaxed text-body">{visit.text}</p>}
             <div className="mt-7 flex flex-col justify-center gap-3 sm:flex-row">
               {visit.eventsButton && (
-                <Link href="/events" className="btn btn-primary">
+                <Link href="/#events" className="btn btn-primary">
                   {visit.eventsButton}
-                </Link>
-              )}
-              {visit.faqButton && (
-                <Link href="/faqs" className="btn btn-outline">
-                  {visit.faqButton}
                 </Link>
               )}
             </div>
