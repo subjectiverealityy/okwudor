@@ -24,8 +24,11 @@ export function Header({settings, editing}: {settings: SiteSettings | null; edit
       <div className="relative">
         <div className="mx-auto flex h-[4.5rem] max-w-[90rem] items-center justify-between gap-6 px-5 md:px-8 lg:h-[6.25rem] lg:px-9">
           <Link href="/" className="flex shrink-0 items-center gap-3" aria-label={`${settings?.siteName ?? 'Okwudor'} home`}>
-            <span className="relative size-9 overflow-hidden rounded-full lg:size-10" data-sanity={editAttr(settings, 'logo', editing)}>
-              <SanityImage image={settings?.logo} fill sizes="40px" className="object-cover object-top" alt="" />
+            <span
+              className="relative size-10 shrink-0 overflow-hidden rounded-sm bg-white lg:size-12"
+              data-sanity={editAttr(settings, 'logo', editing)}
+            >
+              <SanityImage image={settings?.logo} fill sizes="48px" className="object-contain" alt="" />
             </span>
             <span className="text-base font-semibold text-ink">{settings?.siteName}</span>
           </Link>

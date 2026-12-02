@@ -41,7 +41,7 @@ async function About({options}: {options: FetchOptions}) {
                   {stats.map((s) => (
                     <div key={s.label} className="flex flex-col-reverse rounded-xl bg-white p-5">
                       <dt className="mt-2 text-sm font-medium text-body">{s.label}</dt>
-                      <dd className="text-5xl leading-none font-bold text-ink">{s.value}</dd>
+                      <dd className="text-4xl leading-none font-bold text-ink">{s.value}</dd>
                     </div>
                   ))}
                 </dl>

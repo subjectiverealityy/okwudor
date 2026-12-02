@@ -21,7 +21,7 @@ export function GalleryGrid({photos}: {photos: GalleryPhoto[]}) {
   const shown = photos.filter((p) => stegaClean(p.category) === tab)
 
   return (
-    <div className="rounded-2xl bg-surface-alt p-4 sm:p-6 md:p-8">
+    <div className="rounded-2xl bg-chip p-4 sm:p-6 md:p-8">
       <div role="tablist" aria-label="Photo categories" className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-1">
         {TABS.map((t) => (
           <button
@@ -43,8 +43,8 @@ export function GalleryGrid({photos}: {photos: GalleryPhoto[]}) {
         {shown.length ? (
           <ul className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3">
             {shown.map((p) => (
-              <li key={p._id} className="flex flex-col rounded-xl bg-chip/70 p-3 sm:p-5">
-                <div className="relative aspect-[4/3] overflow-hidden rounded-sm bg-chip">
+              <li key={p._id} className="flex flex-col rounded-xl bg-white/70 p-3 sm:p-5">
+                <div className="relative aspect-[4/3] overflow-hidden rounded-sm bg-surface-alt">
                   <SanityImage image={p.image} fill sizes="(min-width: 768px) 260px, 45vw" className="object-contain" />
                 </div>
                 {p.caption && (

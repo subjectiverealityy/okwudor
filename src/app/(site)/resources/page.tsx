@@ -23,7 +23,7 @@ async function Resources({options}: {options: FetchOptions}) {
 
   return (
     <>
-      <section className="bg-surface-alt">
+      <section className="bg-chip">
         <div className="container-site py-16 text-center md:py-20">
           {hero?.eyebrow && <p className="eyebrow">{hero.eyebrow}</p>}
           <h1 className="mt-4 text-[2.75rem] leading-[1.08] font-bold tracking-[-0.01em] text-ink md:text-[4rem]">
@@ -31,7 +31,7 @@ async function Resources({options}: {options: FetchOptions}) {
           </h1>
           {hero?.intro && <p className="mx-auto mt-5 max-w-[40rem] text-lg leading-relaxed text-body">{hero.intro}</p>}
           {(hero?.phone || hero?.email) && (
-            <div className="mx-auto mt-10 max-w-[23.5rem] rounded-xl bg-chip px-6 py-6 text-[0.9375rem] font-medium text-ink">
+            <div className="mx-auto mt-10 max-w-[23.5rem] rounded-xl bg-white px-6 py-6 text-[0.9375rem] font-medium text-ink">
               {hero.contactHeading && <p className="font-semibold">{hero.contactHeading}</p>}
               {hero.phone && (
                 <p className="mt-1">
