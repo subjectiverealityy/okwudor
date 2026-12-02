@@ -86,7 +86,7 @@ export const galleryImage = defineType({
   icon: ImageIcon,
   fields: [
     image('image', 'Photo', {required: true}),
-    text('caption', 'Caption', {max: 80}),
+    paragraph('caption', 'Caption', {max: 300}),
     defineField({
       name: 'category',
       title: 'Category',

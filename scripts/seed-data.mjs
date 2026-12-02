@@ -39,23 +39,59 @@ export const gallery = [
   ['0Gx4eLWLtyfvJjNWQdS12EfAgFk.jpg', 'The well-paved Orlu-Owerri expressway in Okwudor with street lights', 'others'],
   ['ZxVqdHZlXNoqGxKHjvzBtbWag.jpg', 'Solar-powered borehole serving Okwudor people', 'others'],
   // WhatsApp photos (no captions on Framer). Categories are a best guess: check them in the Studio.
-  ['JoLm5yd2nXWTRAZ281rXJ1pI.jpeg', '', 'others'],
-  ['nxsW33bWeL4EH61DOoIzd6jeYU.jpeg', '', 'others'],
-  ['z840f6bopga1p1deiCGU05kvM4s.jpeg', '', 'others'],
-  ['eeKkLcmhsnm8ceEBlC33fmIYMYM.jpeg', '', 'others'],
-  ['ecb1WSTtTnpirxQT82dS4NJvLc.jpeg', '', 'events'],
-  ['aK2ZliN7MwHGp19AwXE5Dibaieg.jpeg', '', 'events'],
-  ['ANKcIFVUvflALHwTda6wbBDNnw.jpeg', '', 'events'],
-  ['aUgOaG6thA78FEdEMNHy1KiQQo.jpeg', '', 'events'],
-  ['Z9P64FCUXWGwMckeUmdkS6rDDo.jpeg', '', 'events'],
-  ['H1yvvxP5maf61dlFNQvLZjwnzSM.jpeg', '', 'events'],
-  ['7oRVwgBx7hxyoOai3HMzyZYqQP0.jpeg', '', 'events'],
+  ['JoLm5yd2nXWTRAZ281rXJ1pI.jpeg', 'Newly reconstructed Okwudor - Awo Omanma Road', 'others'],
+  ['nxsW33bWeL4EH61DOoIzd6jeYU.jpeg', 'The old Obi Durugbo Palace', 'others'],
+  [
+    'z840f6bopga1p1deiCGU05kvM4s.jpeg',
+    'The Obi of Okwudor and the President General of Okwudor with the Chairman of Njaba LGA the Speaker of Njaba LGA Legislative Council at the flag of the Okwudor improved palm seedling planting revolution on 8th June, 2025 at Central School, Okwudor',
+    'others',
+  ],
+  [
+    'eeKkLcmhsnm8ceEBlC33fmIYMYM.jpeg',
+    'Okwudor Traffic Force official on duty to enforce speed limit, especially during festive periods',
+    'others',
+  ],
+  [
+    'ecb1WSTtTnpirxQT82dS4NJvLc.jpeg',
+    'The Obi and Ugoeze receiving the cup won by the super Okwudor football team at an Njaba LGA competition',
+    'events',
+  ],
+  [
+    'aK2ZliN7MwHGp19AwXE5Dibaieg.jpeg',
+    'The GCEO of Consolidated Hallmark Holdings PLC, Mr Eddie Efekoha, his wife, Nyore, the Chairman, Alhaji Shuaibu Idris and Company Secretary, Mrs Rukevwe Falana with the Obi on coronation day',
+    'events',
+  ],
+  [
+    'ANKcIFVUvflALHwTda6wbBDNnw.jpeg',
+    'The Chairman of the Board of Directors of Consolidated Hallmark Holdings PLC, Alhaji Shuaibu Idris, mni receiving Royal Blessing from the Obi of Okwudor on the day of his coronation, while Ugoeze Okwudor and others look on in admiration',
+    'events',
+  ],
+  [
+    'aUgOaG6thA78FEdEMNHy1KiQQo.jpeg',
+    'The administrative building at Nigerian Institute of Leather and Science Technology (NILEST) Okwudor Office',
+    'events',
+  ],
+  ['Z9P64FCUXWGwMckeUmdkS6rDDo.jpeg', 'Okwudor Youth Corpers Lodge under construction', 'events'],
+  [
+    'H1yvvxP5maf61dlFNQvLZjwnzSM.jpeg',
+    'Obi, Ugoeze and other dignitaries at Okwudor Peoples Assembly (OPA) Women Wing 2025 August Meeting.',
+    'events',
+  ],
+  [
+    '7oRVwgBx7hxyoOai3HMzyZYqQP0.jpeg',
+    'The Obi addressing some of the 45 apprentices undergoing free training in the Okwudor Apprenticeship Scheme.',
+    'events',
+  ],
   ['HjUaUHej8wQWXuzcLzERFUh7NiM.jpeg', '', 'events'],
   ['8Fz8XdU0F9eFQpzP9CoMtGglX8.jpeg', '', 'events'],
   ['EOgqo99eOP5wIxK1CAy65sQHM.jpeg', '', 'events'],
   // Screenshots of WhatsApp videos (they include the phone's video controls).
-  ['Vn0XBXhUbArXleL09APMYaasTn0.jpeg', '', 'others'],
-  ['dvax3GRuJ0uZFX82XqrvNVskYM.jpeg', '', 'others'],
+  ['Vn0XBXhUbArXleL09APMYaasTn0.jpeg', 'The new Eke Okwudor Market under construction', 'others'],
+  [
+    'dvax3GRuJ0uZFX82XqrvNVskYM.jpeg',
+    'Distribution of over 1,000 free proved yield palm seedlings to Ndi Okwudor at the Palace in May 2026',
+    'others',
+  ],
 ].map(([file, caption, category]) => ({file, caption, category}))
 
 export const framerUrl = (file) => FRAMER + file
@@ -74,7 +110,7 @@ export function buildDocuments(assets) {
       siteName: 'Okwudor',
       logo: img(a(images.logo.file), images.logo.alt),
       description: 'Official website for Okwudor Town, Njaba LGA, Imo state, Nigeria',
-      donate: {label: 'Make a Donation', href: '/resources'},
+      donate: {label: 'Make A Donation', href: '/resources'},
       contact: {
         heading: 'Get in Touch',
         address: 'Okwudor, Njaba LGA, Imo State, Nigeria',
