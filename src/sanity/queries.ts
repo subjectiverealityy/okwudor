@@ -65,6 +65,15 @@ export const POST_QUERY = defineQuery(`*[_type == "post" && slug.current == $slu
   "newer": *[_type == "post" && defined(slug.current) && publishedAt > ^.publishedAt] | order(publishedAt asc)[0]{title, "slug": slug.current}
 }`)
 
+export const SITEMAP_POSTS_QUERY = defineQuery(
+  `*[_type == "post" && defined(slug.current)] | order(publishedAt desc){"slug": slug.current, "updatedAt": _updatedAt}`,
+)
+
+export const LOGO_QUERY = defineQuery(`*[_id == "siteSettings"][0]{
+  siteName,
+  "logo": logo.asset->{url, "width": metadata.dimensions.width, "height": metadata.dimensions.height}
+}`)
+
 export const POST_SLUGS_QUERY = defineQuery(`*[_type == "post" && defined(slug.current)].slug.current`)
 
 export const NOT_FOUND_QUERY = defineQuery(`*[_id == "notFoundPage"][0]`)

@@ -22,7 +22,7 @@ export function GalleryGrid({photos}: {photos: GalleryPhoto[]}) {
 
   return (
     <div className="rounded-2xl bg-chip p-4 sm:p-6 md:p-8">
-      <div role="tablist" aria-label="Photo categories" className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-1">
+      <div role="tablist" aria-label="Photo categories" className="flex flex-wrap gap-2">
         {TABS.map((t) => (
           <button
             key={t.value}

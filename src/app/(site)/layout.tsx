@@ -6,6 +6,7 @@ import type {ReactNode} from 'react'
 import {DisableDraftMode} from '@/components/DisableDraftMode'
 import {Footer} from '@/components/Footer'
 import {Header} from '@/components/Header'
+import {siteUrl} from '@/lib/site'
 import {cachedSanity, SanityLive, WithFetchOptions, type FetchOptions} from '@/sanity/live'
 import {SETTINGS_QUERY} from '@/sanity/queries'
 import type {SiteSettings} from '@/sanity/types'
@@ -15,8 +16,11 @@ export async function generateMetadata(): Promise<Metadata> {
   const settings = data as SiteSettings | null
   const name = settings?.siteName || 'Okwudor'
   return {
+    metadataBase: new URL(siteUrl),
     title: {default: `${name} | Official Website`, template: `%s | ${name}`},
     description: settings?.description,
+    openGraph: {type: 'website', siteName: name, locale: 'en_NG'},
+    twitter: {card: 'summary_large_image'},
   }
 }
 
