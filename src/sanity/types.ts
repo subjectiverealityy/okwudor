@@ -101,7 +101,14 @@ export interface LeadershipPage extends DocBase {
   committees?: {eyebrow?: string; intro?: string; list?: {_key: string; name?: string; members?: Person[]}[]}
   ugoeze?: SectionHeader & {portrait?: SanityImage}
   lolos?: SectionHeader & {text?: string; people?: Person[]}
-  assembly?: SectionHeader & {people?: Person[]; body?: RichText}
+  assembly?: SectionHeader & {
+    people?: Person[]
+    body?: RichText
+    photo?: SanityImage
+    photoCaption?: string
+    photo2?: SanityImage
+    photo2Caption?: string
+  }
   visit?: {heading?: string; text?: string; eventsButton?: string}
 }
 

@@ -18,7 +18,7 @@ export const event = defineType({
       name: 'startsAt',
       title: 'Date and time',
       type: 'datetime',
-      description: 'Events disappear from the website automatically once this time has passed.',
+      description: 'Events disappear from the website automatically 24 hours after this time.',
       options: {timeStep: 15},
       validation: (rule) => rule.required(),
     }),

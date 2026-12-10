@@ -88,9 +88,11 @@ export const homePage = defineType({
       defineField({
         name: 'photos',
         title: 'Photos',
-        description: 'Pick up to 6 photos from Gallery photos. Drag to reorder. Leave empty to hide this section.',
+        description:
+          'Pick up to 6 photos from Gallery photos. To reorder, hover over a photo and drag it by the handle in its corner. They show on the home page in this order, left to right. Leave empty to hide this section.',
         type: 'array',
         of: [defineArrayMember({type: 'reference', to: [{type: 'galleryImage'}]})],
+        options: {layout: 'grid', sortable: true},
         validation: (rule) => rule.max(6).unique(),
       }),
     ]),
@@ -242,6 +244,10 @@ export const leadershipPage = defineType({
       ...sectionHeader(),
       peopleList('people', 'Officers'),
       richText('body', 'Text'),
+      image('photo', 'First photo', {description: 'Shown under the officers, uncropped. For example the President General.'}),
+      text('photoCaption', 'First photo caption', {max: 80}),
+      image('photo2', 'Second photo', {description: 'Shown beside the first photo. For example the Women Wing Chairperson.'}),
+      text('photo2Caption', 'Second photo caption', {max: 80}),
     ]),
     group('visit', 'Visit section', [
       text('heading', 'Heading', {required: true, max: 40}),
@@ -272,7 +278,11 @@ export const resourcesPage = defineType({
       text('phone', 'Phone'),
       defineField({name: 'email', title: 'Email', type: 'string', validation: (rule) => rule.email()}),
     ]),
-    resourceCard('projects', 'Projects card', 'Goes to the donation link in Site settings. Leave empty to hide.'),
+    resourceCard(
+      'projects',
+      'Projects card',
+      'Goes to the donation link in Site settings, or to the contact box until a real donation link is set. Leave empty to hide.',
+    ),
     resourceCard('institutions', 'Institutions card', 'Goes to the Gallery. Leave empty to hide.'),
     resourceCard('infrastructure', 'Infrastructure card', 'Goes to the Gallery. Leave empty to hide.'),
     resourceCard('constitution', 'Constitution card', 'Leave empty to hide.'),
@@ -285,7 +295,19 @@ export const galleryPage = defineType({
   title: 'Gallery page',
   type: 'document',
   icon: ImagesIcon,
-  fields: [...sectionHeader({headingMax: 40})],
+  fields: [
+    ...sectionHeader({headingMax: 40}),
+    defineField({
+      name: 'photoOrder',
+      title: 'Photo order',
+      description:
+        'Optional. Add photos here and drag them (hover over a photo, then use the handle in its corner) to set the order they appear in on the gallery page. Photos not in this list come after, newest first.',
+      type: 'array',
+      of: [defineArrayMember({type: 'reference', to: [{type: 'galleryImage'}]})],
+      options: {layout: 'grid', sortable: true},
+      validation: (rule) => rule.unique(),
+    }),
+  ],
   preview: {prepare: () => ({title: 'Gallery page'})},
 })
 

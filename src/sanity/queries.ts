@@ -25,7 +25,7 @@ export const HOME_QUERY = defineQuery(`*[_id == "homePage"][0]{
 }`)
 
 /** Next upcoming events. Past events are also hidden in the browser, in case the cached list is old. */
-export const UPCOMING_EVENTS_QUERY = defineQuery(`*[_type == "event" && defined(startsAt) && dateTime(startsAt) > dateTime(now()) - 60*60*6]
+export const UPCOMING_EVENTS_QUERY = defineQuery(`*[_type == "event" && defined(startsAt) && dateTime(startsAt) > dateTime(now()) - 60*60*24]
   | order(startsAt asc)[0...$limit]{_id, _type, title, startsAt, location, "postSlug": post->slug.current}`)
 
 export const EVENTS_PAGE_QUERY = defineQuery(`*[_id == "eventsPage"][0]`)
@@ -38,7 +38,8 @@ export const ABOUT_QUERY = defineQuery(`*[_id == "aboutPage"][0]{
 export const LEADERSHIP_QUERY = defineQuery(`*[_id == "leadershipPage"][0]{
   ...,
   hero{..., portrait${IMAGE}},
-  ugoeze{..., portrait${IMAGE}}
+  ugoeze{..., portrait${IMAGE}},
+  assembly{..., photo${IMAGE}, photo2${IMAGE}}
 }`)
 
 export const RESOURCES_QUERY = defineQuery(`{
@@ -47,7 +48,8 @@ export const RESOURCES_QUERY = defineQuery(`{
 }`)
 
 export const GALLERY_QUERY = defineQuery(`{
-  "page": *[_id == "galleryPage"][0],
+  "page": *[_id == "galleryPage"][0]{eyebrow, heading},
+  "order": *[_id == "galleryPage"][0].photoOrder[]._ref,
   "photos": *[_type == "galleryImage" && defined(image.asset)] | order(_createdAt desc){
     _id, _type, caption, category, _createdAt, image${IMAGE}
   }

@@ -5,7 +5,8 @@ import {DarkFeature, PeopleList, SectionIntro} from '@/components/blocks'
 import {RichText} from '@/components/RichText'
 import {cachedSanity, WithFetchOptions, type FetchOptions} from '@/sanity/live'
 import {LEADERSHIP_QUERY} from '@/sanity/queries'
-import type {LeadershipPage} from '@/sanity/types'
+import {SanityImage} from '@/components/SanityImage'
+import type {LeadershipPage, SanityImage as SanityImageValue} from '@/sanity/types'
 
 export const metadata: Metadata = {title: 'Leadership'}
 
@@ -92,6 +93,13 @@ async function Leadership({options}: {options: FetchOptions}) {
               <SectionIntro eyebrow={assembly.eyebrow} heading={assembly.heading} />
               <RichText value={assembly.body} className="mt-5 text-[0.9375rem] leading-relaxed text-body" />
               <PeopleList people={assembly.people} className="mt-6 text-[1.0625rem] text-body" />
+              {(assembly.photo?.asset || assembly.photo2?.asset) && (
+                // Always two columns, so a lone photo keeps the second photo's space.
+                <div className="mt-10 grid grid-cols-2 gap-4 sm:gap-6">
+                  <AssemblyPhoto image={assembly.photo} caption={assembly.photoCaption} />
+                  <AssemblyPhoto image={assembly.photo2} caption={assembly.photo2Caption} />
+                </div>
+              )}
             </div>
           </div>
         </section>
@@ -113,5 +121,17 @@ async function Leadership({options}: {options: FetchOptions}) {
         </section>
       )}
     </>
+  )
+}
+
+function AssemblyPhoto({image, caption}: {image?: SanityImageValue; caption?: string}) {
+  if (!image?.asset) return null
+  return (
+    <figure>
+      <div className="relative aspect-3/4 overflow-hidden rounded-xl bg-white">
+        <SanityImage image={image} fill sizes="(min-width: 768px) 370px, 45vw" className="object-contain" />
+      </div>
+      {caption && <figcaption className="mt-3 text-center text-sm font-medium text-ink">{caption}</figcaption>}
+    </figure>
   )
 }

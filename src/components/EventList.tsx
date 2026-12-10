@@ -8,7 +8,7 @@ import {useSyncExternalStore} from 'react'
 import type {EventItem} from '@/sanity/types'
 
 const TIME_ZONE = 'Africa/Lagos'
-const GRACE_MS = 6 * 60 * 60 * 1000 // keep an event listed for 6 hours after it starts
+const GRACE_MS = 24 * 60 * 60 * 1000 // keep an event listed for 24 hours after it starts
 const DEFAULT_DURATION_MS = 2 * 60 * 60 * 1000
 
 const loadedAt = Date.now()

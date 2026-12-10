@@ -1,4 +1,5 @@
 import type {Metadata} from 'next'
+import {stegaClean} from 'next-sanity'
 
 import {GalleryGrid} from '@/components/GalleryGrid'
 import {cachedSanity, WithFetchOptions, type FetchOptions} from '@/sanity/live'
@@ -13,7 +14,17 @@ export default function Page() {
 
 async function Gallery({options}: {options: FetchOptions}) {
   const {data} = await cachedSanity({query: GALLERY_QUERY, ...options})
-  const {page, photos} = (data ?? {}) as {page?: SectionHeader | null; photos?: GalleryPhoto[]}
+  const {page, order, photos} = (data ?? {}) as {
+    page?: SectionHeader | null
+    order?: string[] | null
+    photos?: GalleryPhoto[]
+  }
+  // Photos placed in the Studio's "Photo order" list come first, in that order; the rest stay newest first.
+  const rank = new Map((order ?? []).map((id, i) => [stegaClean(id), i]))
+  const unranked = rank.size
+  const sorted = [...(photos ?? [])].sort(
+    (a, b) => (rank.get(stegaClean(a._id)) ?? unranked) - (rank.get(stegaClean(b._id)) ?? unranked),
+  )
 
   return (
     <section className="bg-primary">
@@ -25,7 +36,7 @@ async function Gallery({options}: {options: FetchOptions}) {
           </h1>
         </div>
         <div className="mt-10 md:mt-12">
-          <GalleryGrid photos={photos ?? []} />
+          <GalleryGrid photos={sorted} />
         </div>
       </div>
     </section>

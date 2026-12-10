@@ -206,7 +206,7 @@ export const pageDocuments = () => [
       phone: '(555) 123-4567',
       email: 'hello@opencirclegroup.org',
     },
-    projects: {eyebrow: 'Projects', heading: 'Donate to Community Projects', body: AGENCIES, buttonLabel: 'Donate'},
+    projects: {eyebrow: 'Projects', heading: 'Donate to Community Projects', body: pt('Donate to Okwudor.'), buttonLabel: 'Donate'},
     institutions: {
       eyebrow: 'Institutions',
       heading: 'Health and Education',

@@ -17,7 +17,7 @@ export default function Page() {
 async function Home({options}: {options: FetchOptions}) {
   const [{data: pageData}, {data: eventsData}] = await Promise.all([
     cachedSanity({query: HOME_QUERY, ...options}),
-    cachedSanity({query: UPCOMING_EVENTS_QUERY, params: {limit: 3}, ...options}),
+    cachedSanity({query: UPCOMING_EVENTS_QUERY, params: {limit: 5}, ...options}),
   ])
   const page = pageData as HomePage | null
   const events = (eventsData ?? []) as EventItem[]
