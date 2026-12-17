@@ -23,7 +23,7 @@ const marks = {
   annotations: [linkAnnotation],
 }
 
-/** Paragraphs and lists only. Used inside fixed page sections. */
+/** Paragraphs, lists and small headings. Used inside fixed page sections. */
 export const simpleRichText = defineType({
   name: 'simpleRichText',
   title: 'Text',
@@ -31,7 +31,10 @@ export const simpleRichText = defineType({
   of: [
     defineArrayMember({
       type: 'block',
-      styles: [{title: 'Paragraph', value: 'normal'}],
+      styles: [
+        {title: 'Paragraph', value: 'normal'},
+        {title: 'Small heading', value: 'h3'},
+      ],
       lists: [
         {title: 'Bullet list', value: 'bullet'},
         {title: 'Numbered list', value: 'number'},
