@@ -26,8 +26,6 @@ function RichLink({href, children}: {href?: string; children: React.ReactNode}) 
 const base: PortableTextComponents = {
   block: {
     normal: ({children}) => <p>{children}</p>,
-    // Small heading over a list or paragraph: extra space above, sits close to what follows.
-    h3: ({children}) => <h3 className="-mb-2 pt-2 text-base font-semibold text-ink">{children}</h3>,
   },
   list: {
     bullet: ({children}) => <ul className="list-disc space-y-1 pl-5 marker:text-body/70">{children}</ul>,
@@ -59,7 +57,7 @@ const post: PortableTextComponents = {
   },
 }
 
-/** Paragraphs, small headings, lists, bold, italic and links. Spacing and type come from the parent's classes. */
+/** Paragraphs, lists, bold, italic and links. Spacing and type come from the parent's classes. */
 export function RichText({value, className = ''}: {value?: PortableTextBlock[] | null; className?: string}) {
   if (!value?.length) return null
   return (
