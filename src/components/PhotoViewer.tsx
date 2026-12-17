@@ -1,7 +1,7 @@
 'use client'
 
 import {ChevronLeft, ChevronRight, X} from 'lucide-react'
-import type {RefObject} from 'react'
+import {useLayoutEffect, type RefObject} from 'react'
 
 import type {GalleryPhoto} from '@/sanity/types'
 
@@ -25,6 +25,13 @@ export function PhotoViewer({
   current: number | null
   onChange: (index: number | null) => void
 }) {
+  // Next.js keeps pages you leave mounted but hidden. Close the viewer when that happens (e.g. the
+  // back button while a photo is open), or the hidden dialog keeps the site unscrollable and untappable.
+  useLayoutEffect(() => {
+    const dialog = ref.current
+    return () => dialog?.close()
+  }, [ref])
+
   const photo = current === null ? undefined : photos[current]
   const many = photos.length > 1
   const close = () => ref.current?.close()
