@@ -235,7 +235,15 @@ export const leadershipPage = defineType({
       ...sectionHeader({headingMax: 50}),
       image('portrait', 'Portrait photo', {description: PORTRAIT_NOTE}),
       card('process', 'First card'),
-      card('past', 'Second card'),
+      card('past', 'Second card', [
+        defineField({
+          name: 'list',
+          title: 'List under the text',
+          description: 'Optional. One name per item, for example past rulers. Drag to reorder.',
+          type: 'array',
+          of: [defineArrayMember({type: 'string'})],
+        }),
+      ]),
     ]),
     group('officers', 'Current officers section', [...sectionHeader(), peopleList('people', 'Officers')]),
     group('committees', 'Committees section', [

@@ -8,6 +8,8 @@ export type SanityImage = SanityImageObject & {alt?: string}
 export interface Card {
   title?: string
   text?: string
+  /** Optional bulleted list under the text. */
+  list?: string[]
 }
 
 export interface Contact {

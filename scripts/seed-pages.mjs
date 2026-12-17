@@ -124,7 +124,13 @@ export const pageDocuments = () => [
       },
       past: {
         title: 'Our Past',
-        text: 'Before the coronation of HRH Eze Barr. Ben Chidi Onuora on March 25, 2025, there had been four rulers of Okwudor in recent history, namely Eze Nwannedo Durugbo, Eze Onuoha Durueburuo, Eze Alphonsus A. Duru, Eze Barr. Anayochukwu E.A. Durueburuo.',
+        text: 'Before the coronation of HRH Eze Barr. Ben Chidi Onuora on March 25, 2025, there had been four rulers of Okwudor in recent history:',
+        list: [
+          'Eze Nwannedo Durugbo',
+          'Eze Onuoha Durueburuo',
+          'Eze Alphonsus A. Duru',
+          'HRH Eze Barr. Anayochukwu E.A. Durueburuo',
+        ],
       },
     },
     officers: {

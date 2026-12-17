@@ -34,6 +34,13 @@ export function DarkFeature({
           <div key={i} className="rounded-xl bg-white/8 p-6">
             <h3 className="text-base font-semibold">{card.title}</h3>
             {card.text && <p className="mt-1.5 text-sm leading-relaxed text-white/75">{card.text}</p>}
+            {card.list && card.list.length > 0 && (
+              <ul className="mt-3 list-disc space-y-1 pl-5 text-sm leading-relaxed text-white/75 marker:text-mint">
+                {card.list.map((item, j) => (
+                  <li key={j}>{item}</li>
+                ))}
+              </ul>
+            )}
           </div>
         ))}
       </div>
