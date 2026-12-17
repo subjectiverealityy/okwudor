@@ -282,12 +282,42 @@ export const leadershipPage = defineType({
   preview: {prepare: () => ({title: 'Leadership page'})},
 })
 
-const resourceCard = (name: string, title: string, buttonNote?: string) =>
+const resourceCard = (name: string, title: string, buttonNote?: string, extra: ReturnType<typeof defineField>[] = []) =>
   group(name, title, [
     ...sectionHeader(),
     richText('body', 'Text'),
+    ...extra,
     text('buttonLabel', 'Button text', {max: 28, description: buttonNote}),
   ])
+
+const bankAccounts = defineField({
+  name: 'bankAccounts',
+  title: 'Bank accounts',
+  description: 'Shown under the text, one box per account. Drag to reorder.',
+  type: 'array',
+  of: [
+    defineArrayMember({
+      type: 'object',
+      name: 'bankAccount',
+      title: 'Bank account',
+      fields: [
+        text('accountName', 'Account name', {required: true, max: 60}),
+        text('bank', 'Bank', {required: true, max: 40}),
+        defineField({
+          name: 'accountNumber',
+          title: 'Account number',
+          type: 'string',
+          description: 'Digits only, for example 3002132592.',
+          validation: (rule) => rule.required().regex(/^\d{10}$/, {name: '10-digit account number'}),
+        }),
+      ],
+      preview: {
+        select: {title: 'accountName', bank: 'bank', number: 'accountNumber'},
+        prepare: ({title, bank, number}) => ({title, subtitle: [bank, number].filter(Boolean).join(' · ')}),
+      },
+    }),
+  ],
+})
 
 export const resourcesPage = defineType({
   name: 'resourcesPage',
@@ -308,6 +338,7 @@ export const resourcesPage = defineType({
       'projects',
       'Projects card',
       'Goes to the donation link in Site settings, or to the contact box until a real donation link is set. Leave empty to hide.',
+      [bankAccounts],
     ),
     resourceCard('institutions', 'Institutions card', 'Goes to the Gallery. Leave empty to hide.'),
     resourceCard('infrastructure', 'Infrastructure card', 'Goes to the Gallery. Leave empty to hide.'),

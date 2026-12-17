@@ -119,7 +119,14 @@ export interface LeadershipPage extends DocBase {
   visit?: {heading?: string; text?: string; eventsButton?: string}
 }
 
-export type ResourceCard = SectionHeader & {body?: RichText; buttonLabel?: string}
+export interface BankAccount {
+  _key: string
+  accountName?: string
+  bank?: string
+  accountNumber?: string
+}
+
+export type ResourceCard = SectionHeader & {body?: RichText; buttonLabel?: string; bankAccounts?: BankAccount[]}
 
 export interface ResourcesPage extends DocBase {
   hero?: SectionHeader & {intro?: string; contactHeading?: string}
