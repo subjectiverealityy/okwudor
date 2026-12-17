@@ -4,6 +4,7 @@ import {ArrowRight, BookOpen, Handshake, Images, HeartHandshake, type LucideIcon
 // import {zoneStats} from '@/components/blocks' // for the number cards in the About teaser (switched off)
 import {Directions} from '@/components/Directions'
 import {EventList} from '@/components/EventList'
+import {PhotoGrid} from '@/components/PhotoGrid'
 import {SanityImage} from '@/components/SanityImage'
 import {editAttr} from '@/sanity/dataAttribute'
 import {cachedSanity, WithFetchOptions, type FetchOptions} from '@/sanity/live'
@@ -161,18 +162,7 @@ async function Home({options}: {options: FetchOptions}) {
                 </Link>
               )}
             </div>
-            <ul className="mt-8 grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3">
-              {galleryPhotos.map((p) => (
-                <li key={p._id} className="flex flex-col rounded-xl bg-white/8 p-3 sm:p-5">
-                  <div className="relative aspect-4/3 overflow-hidden rounded-sm bg-white/5">
-                    <SanityImage image={p.image} fill sizes="(min-width: 768px) 340px, 45vw" className="object-contain" />
-                  </div>
-                  {p.caption && (
-                    <p className="mt-3 text-center text-[0.8125rem] leading-snug font-medium text-white/90 sm:mt-4">{p.caption}</p>
-                  )}
-                </li>
-              ))}
-            </ul>
+            <PhotoGrid photos={galleryPhotos} sizes="(min-width: 768px) 340px, 45vw" dark className="mt-8" />
           </div>
         </section>
       )}

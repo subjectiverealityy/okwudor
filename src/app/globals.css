@@ -24,6 +24,10 @@
   body {
     @apply bg-white font-sans text-ink;
   }
+  /* Stop the page scrolling behind the full-screen photo viewer. */
+  html:has([data-photo-viewer][open]) {
+    overflow: hidden;
+  }
 }
 
 @utility container-site {

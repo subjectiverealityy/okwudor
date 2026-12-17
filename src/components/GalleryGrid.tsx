@@ -5,7 +5,7 @@ import {useState} from 'react'
 
 import type {GalleryPhoto} from '@/sanity/types'
 
-import {SanityImage} from './SanityImage'
+import {PhotoGrid} from './PhotoGrid'
 
 const TABS = [
   {value: 'education', label: 'Education'},
@@ -41,18 +41,7 @@ export function GalleryGrid({photos}: {photos: GalleryPhoto[]}) {
 
       <div role="tabpanel" className="mx-auto mt-6 max-w-[56rem] md:mt-8">
         {shown.length ? (
-          <ul className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3">
-            {shown.map((p) => (
-              <li key={p._id} className="flex flex-col rounded-xl bg-white/70 p-3 sm:p-5">
-                <div className="relative aspect-[4/3] overflow-hidden rounded-sm bg-surface-alt">
-                  <SanityImage image={p.image} fill sizes="(min-width: 768px) 260px, 45vw" className="object-contain" />
-                </div>
-                {p.caption && (
-                  <p className="mt-3 text-center text-[0.8125rem] leading-snug font-medium text-ink sm:mt-4">{p.caption}</p>
-                )}
-              </li>
-            ))}
-          </ul>
+          <PhotoGrid photos={shown} sizes="(min-width: 768px) 260px, 45vw" />
         ) : (
           <p className="py-10 text-center text-body">No photos in this category yet.</p>
         )}
