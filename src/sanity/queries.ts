@@ -44,7 +44,8 @@ export const LEADERSHIP_QUERY = defineQuery(`*[_id == "leadershipPage"][0]{
 
 export const RESOURCES_QUERY = defineQuery(`{
   "page": *[_id == "resourcesPage"][0],
-  "donateHref": *[_id == "siteSettings"][0].donate.href
+  "donateHref": *[_id == "siteSettings"][0].donate.href,
+  "contacts": *[_id == "siteSettings"][0].contact.contacts
 }`)
 
 export const GALLERY_QUERY = defineQuery(`{

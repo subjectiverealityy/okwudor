@@ -32,20 +32,25 @@ export function Footer({settings, editing}: {settings: SiteSettings | null; edit
             {contact?.heading && <h2 className="text-[0.9375rem] font-semibold">{contact.heading}</h2>}
             <ul className="mt-3 space-y-2 text-sm text-white/72">
               {contact?.address && <li>{contact.address}</li>}
-              {contact?.email && (
-                <li>
-                  <a href={`mailto:${stegaClean(contact.email)}`} className="hover:text-white">
-                    {contact.email}
-                  </a>
+              {contact?.contacts?.map((c) => (
+                <li key={c._key} className="space-y-1 pt-2">
+                  {c.name && <p className="font-semibold text-white">{c.name}</p>}
+                  {c.phone && (
+                    <p>
+                      <a href={`tel:${stegaClean(c.phone).replace(/[^\d+]/g, '')}`} className="hover:text-white">
+                        {c.phone}
+                      </a>
+                    </p>
+                  )}
+                  {c.email && (
+                    <p>
+                      <a href={`mailto:${stegaClean(c.email)}`} className="wrap-anywhere hover:text-white">
+                        {c.email}
+                      </a>
+                    </p>
+                  )}
                 </li>
-              )}
-              {contact?.phone && (
-                <li>
-                  <a href={`tel:${stegaClean(contact.phone).replace(/[^\d+]/g, '')}`} className="hover:text-white">
-                    {contact.phone}
-                  </a>
-                </li>
-              )}
+              ))}
             </ul>
           </div>
 

@@ -10,6 +10,13 @@ export interface Card {
   text?: string
 }
 
+export interface Contact {
+  _key: string
+  name?: string
+  phone?: string
+  email?: string
+}
+
 export interface SiteSettings {
   _id: string
   _type: 'siteSettings'
@@ -17,7 +24,7 @@ export interface SiteSettings {
   description?: string
   logo?: SanityImage
   donate?: {label?: string; href?: string}
-  contact?: {heading?: string; address?: string; email?: string; phone?: string}
+  contact?: {heading?: string; address?: string; contacts?: Contact[]}
   footerLinksHeading?: string
   copyright?: string
 }
@@ -115,7 +122,7 @@ export interface LeadershipPage extends DocBase {
 export type ResourceCard = SectionHeader & {body?: RichText; buttonLabel?: string}
 
 export interface ResourcesPage extends DocBase {
-  hero?: SectionHeader & {intro?: string; contactHeading?: string; phone?: string; email?: string}
+  hero?: SectionHeader & {intro?: string; contactHeading?: string}
   projects?: ResourceCard
   institutions?: ResourceCard
   infrastructure?: ResourceCard

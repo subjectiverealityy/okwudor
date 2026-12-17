@@ -17,6 +17,12 @@ import {card, group, image, paragraph, peopleList, richText, sectionHeader, text
  * deleted in the Studio (see sanity.config.ts).
  */
 
+/** Replaced by Site settings > Who to contact. Hidden, so old saved values don't show as unknown fields. */
+const retiredContactFields = [
+  defineField({name: 'phone', title: 'Phone', type: 'string', hidden: true}),
+  defineField({name: 'email', title: 'Email', type: 'string', hidden: true}),
+]
+
 export const siteSettings = defineType({
   name: 'siteSettings',
   title: 'Site settings',
@@ -38,11 +44,29 @@ export const siteSettings = defineType({
         validation: (rule) => rule.uri({allowRelative: true, scheme: ['http', 'https']}),
       }),
     ]),
-    group('contact', 'Contact details (footer)', [
-      text('heading', 'Heading', {max: 30}),
-      text('address', 'Address'),
-      defineField({name: 'email', title: 'Email', type: 'string', validation: (rule) => rule.email()}),
-      text('phone', 'Phone'),
+    group('contact', 'Contact details (footer and Resources page)', [
+      text('heading', 'Heading (footer)', {max: 30}),
+      text('address', 'Address (footer)'),
+      defineField({
+        name: 'contacts',
+        title: 'Who to contact',
+        description: 'Add one entry for each office, for example Palace and OPA. Shown in the footer and in the contact box on the Resources page.',
+        type: 'array',
+        of: [
+          defineArrayMember({
+            type: 'object',
+            name: 'contactPerson',
+            title: 'Contact',
+            fields: [
+              text('name', 'Name', {required: true, max: 40}),
+              text('phone', 'Phone'),
+              defineField({name: 'email', title: 'Email', type: 'string', validation: (rule) => rule.email()}),
+            ],
+            preview: {select: {title: 'name', subtitle: 'phone'}},
+          }),
+        ],
+      }),
+      ...retiredContactFields,
     ]),
     text('footerLinksHeading', 'Footer links heading', {max: 30}),
     text('copyright', 'Copyright text', {max: 40}),
@@ -274,9 +298,11 @@ export const resourcesPage = defineType({
     group('hero', 'Top section', [
       ...sectionHeader(),
       paragraph('intro', 'Intro text', {max: 240}),
-      text('contactHeading', 'Contact box heading', {max: 30}),
-      text('phone', 'Phone'),
-      defineField({name: 'email', title: 'Email', type: 'string', validation: (rule) => rule.email()}),
+      text('contactHeading', 'Contact box heading', {
+        max: 30,
+        description: 'The phone numbers and emails come from Site settings.',
+      }),
+      ...retiredContactFields,
     ]),
     resourceCard(
       'projects',

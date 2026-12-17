@@ -5,7 +5,7 @@ import {stegaClean} from 'next-sanity'
 import {RichText} from '@/components/RichText'
 import {cachedSanity, WithFetchOptions, type FetchOptions} from '@/sanity/live'
 import {RESOURCES_QUERY} from '@/sanity/queries'
-import type {ResourceCard, ResourcesPage} from '@/sanity/types'
+import type {Contact, ResourceCard, ResourcesPage} from '@/sanity/types'
 
 export const metadata: Metadata = {title: 'Resources'}
 
@@ -15,7 +15,11 @@ export default function Page() {
 
 async function Resources({options}: {options: FetchOptions}) {
   const {data} = await cachedSanity({query: RESOURCES_QUERY, ...options})
-  const {page, donateHref} = (data ?? {}) as {page?: ResourcesPage | null; donateHref?: string}
+  const {page, donateHref, contacts} = (data ?? {}) as {
+    page?: ResourcesPage | null
+    donateHref?: string
+    contacts?: Contact[] | null
+  }
   const hero = page?.hero
   // The site's donate link may point back to this page, so until a real donation link is set in
   // Site settings the Projects button scrolls to the contact box instead.
@@ -33,28 +37,31 @@ async function Resources({options}: {options: FetchOptions}) {
             {hero?.heading}
           </h1>
           {hero?.intro && <p className="mx-auto mt-5 max-w-[40rem] text-lg leading-relaxed text-body">{hero.intro}</p>}
-          {(hero?.phone || hero?.email) && (
+          {contacts && contacts.length > 0 && (
             <div
               id="contact"
               className="mx-auto mt-10 max-w-[23.5rem] scroll-mt-28 rounded-xl bg-white px-6 py-6 text-[0.9375rem] font-medium text-ink"
             >
-              {hero.contactHeading && <p className="font-semibold">{hero.contactHeading}</p>}
-              {hero.phone && (
-                <p className="mt-1">
-                  Call our line:{' '}
-                  <a href={`tel:${stegaClean(hero.phone).replace(/[^\d+]/g, '')}`} className="hover:text-primary">
-                    {hero.phone}
-                  </a>
-                </p>
-              )}
-              {hero.email && (
-                <p className="mt-1">
-                  Email:{' '}
-                  <a href={`mailto:${stegaClean(hero.email)}`} className="hover:text-primary">
-                    {hero.email}
-                  </a>
-                </p>
-              )}
+              {hero?.contactHeading && <p className="font-semibold">{hero.contactHeading}</p>}
+              {contacts.map((c) => (
+                <div key={c._key} className="mt-4">
+                  {c.name && <p className="font-semibold text-primary">{c.name}</p>}
+                  {c.phone && (
+                    <p className="mt-1">
+                      <a href={`tel:${stegaClean(c.phone).replace(/[^\d+]/g, '')}`} className="hover:text-primary">
+                        {c.phone}
+                      </a>
+                    </p>
+                  )}
+                  {c.email && (
+                    <p className="mt-1">
+                      <a href={`mailto:${stegaClean(c.email)}`} className="wrap-anywhere hover:text-primary">
+                        {c.email}
+                      </a>
+                    </p>
+                  )}
+                </div>
+              ))}
             </div>
           )}
         </div>

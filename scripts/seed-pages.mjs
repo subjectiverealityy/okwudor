@@ -203,8 +203,6 @@ export const pageDocuments = () => [
       intro:
         'Here, you can donate and contribute to our Community Projects, learn about our current Infrastructure and Institutions and read our Constitution.',
       contactHeading: 'Contact Us',
-      phone: '(555) 123-4567',
-      email: 'hello@opencirclegroup.org',
     },
     projects: {eyebrow: 'Projects', heading: 'Donate to Community Projects', body: pt('Donate to Okwudor.'), buttonLabel: 'Donate'},
     institutions: {

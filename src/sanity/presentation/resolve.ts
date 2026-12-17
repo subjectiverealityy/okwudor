@@ -16,7 +16,10 @@ export const resolve: PresentationPluginOptions['resolve'] = {
     homePage: defineLocations({message: 'This page', locations: [{title: 'Home', href: '/'}]}),
     siteSettings: defineLocations({
       message: 'Used on every page (header and footer)',
-      locations: [{title: 'Home', href: '/'}],
+      locations: [
+        {title: 'Home', href: '/'},
+        {title: 'Resources (contact box)', href: '/resources'},
+      ],
     }),
     event: defineLocations({
       select: {title: 'title'},

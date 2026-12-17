@@ -114,8 +114,10 @@ export function buildDocuments(assets) {
       contact: {
         heading: 'Get in Touch',
         address: 'Okwudor, Njaba LGA, Imo State, Nigeria',
-        email: 'hello@opencirclegroup.org',
-        phone: '(555) 123-4567',
+        contacts: [
+          {_key: 'palace', _type: 'contactPerson', name: 'Palace', phone: '0704 455 0850', email: 'obiokwudorpalace@gmail.com'},
+          {_key: 'opa', _type: 'contactPerson', name: 'OPA', phone: '0703 536 9594'},
+        ],
       },
       footerLinksHeading: 'Learn More',
       copyright: 'Okwudor Community',
