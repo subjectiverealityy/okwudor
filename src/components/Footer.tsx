@@ -58,7 +58,7 @@ export function Footer({settings, editing}: {settings: SiteSettings | null; edit
             {settings?.footerLinksHeading && (
               <h2 className="text-[0.9375rem] font-semibold">{settings.footerLinksHeading}</h2>
             )}
-            <ul className="mt-1 space-y-2 text-sm text-white/72">
+            <ul className="mt-3 space-y-2 text-sm text-white/72">
               {FOOTER_LINKS.map((l) => (
                 <li key={l.href}>
                   <Link href={l.href} className="hover:text-white">

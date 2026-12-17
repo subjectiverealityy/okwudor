@@ -119,7 +119,7 @@ export function buildDocuments(assets) {
           {_key: 'opa', _type: 'contactPerson', name: 'OPA', phone: '0703 536 9594'},
         ],
       },
-      footerLinksHeading: 'Learn More',
+      footerLinksHeading: 'Website Guide',
       copyright: 'Okwudor Community',
     },
     {
