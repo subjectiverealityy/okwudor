@@ -57,6 +57,7 @@ export interface HomePage {
     about?: Card
     resources?: Card
     gallery?: Card
+    artisans?: Card & {badge?: string}
   }
 }
 
@@ -133,6 +134,7 @@ export type ResourceCard = SectionHeader & {body?: RichText; buttonLabel?: strin
 export interface ResourcesPage extends DocBase {
   hero?: SectionHeader & {intro?: string; contactHeading?: string}
   projects?: ResourceCard
+  artisans?: ResourceCard
   institutions?: ResourceCard
   infrastructure?: ResourceCard
   constitution?: ResourceCard

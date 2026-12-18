@@ -163,6 +163,10 @@ export function buildDocuments(assets) {
         about: card('About Our Community', 'Learn about our community.'),
         resources: card('Resources & Donations', 'View community projects, infrastructure and useful resources.'),
         gallery: card('Community Gallery', 'See photos of events, people and places in Okwudor.'),
+        artisans: {
+          ...card('Artisans Directory', 'A list of skilled artisans in Okwudor and how to reach them. Artisans can contact us to be included.'),
+          badge: 'Coming soon',
+        },
       },
     },
     {

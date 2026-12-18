@@ -71,6 +71,11 @@ async function Resources({options}: {options: FetchOptions}) {
       <section className="bg-surface">
         <div className="container-site space-y-6 py-16 md:py-20">
           <Resource card={page?.projects} button={donateButton} />
+          <Resource
+            id="artisans"
+            card={page?.artisans}
+            button={page?.artisans?.buttonLabel ? {label: page.artisans.buttonLabel, href: '#contact'} : null}
+          />
           {/* "View Our Gallery" buttons switched off for now: pass button={{label: card.buttonLabel, href: '/gallery'}} to bring them back. */}
           <Resource card={page?.institutions} button={null} />
           <Resource card={page?.infrastructure} button={null} />
@@ -81,11 +86,19 @@ async function Resources({options}: {options: FetchOptions}) {
   )
 }
 
-function Resource({card, button}: {card?: ResourceCard; button: {label: string; href: string} | null}) {
+function Resource({
+  card,
+  button,
+  id,
+}: {
+  card?: ResourceCard
+  button: {label: string; href: string} | null
+  id?: string
+}) {
   if (!card?.heading) return null
   const external = button?.href.startsWith('http')
   return (
-    <article className="rounded-xl border border-line bg-white p-6 md:p-12">
+    <article id={id} className="scroll-mt-28 rounded-xl border border-line bg-white p-6 md:p-12">
       {card.eyebrow && <p className="eyebrow">{card.eyebrow}</p>}
       <h2 className="mt-3 text-[1.75rem] leading-tight font-medium text-ink md:text-[2.25rem]">{card.heading}</h2>
       <RichText value={card.body} className="mt-4 max-w-[60rem] text-sm leading-relaxed text-body md:text-[0.9375rem]" />

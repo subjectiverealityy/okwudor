@@ -211,6 +211,14 @@ export const pageDocuments = () => [
       contactHeading: 'Contact Us',
     },
     projects: {eyebrow: 'Projects', heading: 'Donate to Community Projects', body: pt('Donate to Okwudor.'), buttonLabel: 'Donate'},
+    artisans: {
+      eyebrow: 'Coming Soon',
+      heading: 'Artisans Directory',
+      body: pt(
+        'A list of skilled artisans in Okwudor, with their contact details, is coming soon. Are you an artisan in Okwudor? Contact us to be included.',
+      ),
+      buttonLabel: 'Contact Us',
+    },
     institutions: {
       eyebrow: 'Institutions',
       heading: 'Health and Education',
