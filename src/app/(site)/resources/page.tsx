@@ -106,13 +106,13 @@ function Resource({
         <ul className="mt-6 grid max-w-[44rem] gap-4 sm:grid-cols-2">
           {card.bankAccounts.map((a) => (
             <li key={a._key} className="rounded-lg bg-surface-alt p-5">
-              <p className="font-semibold text-ink">{a.accountName}</p>
-              <p className="mt-1 text-sm text-body">{a.bank}</p>
+              <p className="leading-tight font-semibold text-ink">{a.accountName}</p>
+              <p className="text-sm text-body">{a.bank}</p>
               {a.accountNumber && (
                 <div className="mt-3 flex items-center justify-between gap-3">
                   <p className="text-sm text-body">
                     Account number
-                    <span className="mt-0.5 block text-xl font-semibold tracking-wide text-primary tabular-nums">
+                    <span className="block text-base leading-tight font-semibold tracking-wide text-ink tabular-nums">
                       {a.accountNumber}
                     </span>
                   </p>

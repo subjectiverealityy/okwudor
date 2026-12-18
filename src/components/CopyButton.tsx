@@ -20,9 +20,9 @@ export function CopyButton({text, label}: {text: string; label: string}) {
           // Clipboard blocked (e.g. not https): the number is still visible to copy by hand.
         }
       }}
-      className="btn btn-outline min-h-10 shrink-0 gap-1.5 px-3 text-sm"
+      className="btn btn-outline min-h-10 shrink-0 gap-1 border! px-3 text-[0.8125rem]"
     >
-      {copied ? <Check className="size-4" aria-hidden /> : <Copy className="size-4" aria-hidden />}
+      {copied ? <Check className="size-3.5" aria-hidden /> : <Copy className="size-3.5" aria-hidden />}
       <span aria-live="polite">{copied ? 'Copied' : 'Copy'}</span>
     </button>
   )
