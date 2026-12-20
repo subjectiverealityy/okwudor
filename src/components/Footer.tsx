@@ -72,15 +72,15 @@ export function Footer({settings, editing}: {settings: SiteSettings | null; edit
 
         <div className="mt-12 flex flex-col gap-3 border-t border-white/14 pt-6 text-[0.8125rem] md:flex-row md:items-center md:justify-between">
           <p className="text-white/65">
-            This website was built by{' '}
-            <a
+            This website was built by{' '}Ogechukwu Onuora
+            {/* <a
               href="https://subjectiverealityy.github.io/oge/"
               target="_blank"
               rel="noopener noreferrer"
               className="underline underline-offset-2 hover:text-white"
             >
               Ogechukwu Onuora
-            </a>
+            </a> */}
             .
           </p>
           {settings?.copyright && (
