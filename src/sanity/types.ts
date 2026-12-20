@@ -118,6 +118,10 @@ export interface LeadershipPage extends DocBase {
     photoCaption?: string
     photo2?: SanityImage
     photo2Caption?: string
+    photo3?: SanityImage
+    photo3Caption?: string
+    zonalHeading?: string
+    zonalChairmen?: Person[]
   }
   visit?: {heading?: string; text?: string; eventsButton?: string}
 }

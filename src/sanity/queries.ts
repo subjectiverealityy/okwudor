@@ -39,7 +39,7 @@ export const LEADERSHIP_QUERY = defineQuery(`*[_id == "leadershipPage"][0]{
   ...,
   hero{..., portrait${IMAGE}},
   ugoeze{..., portrait${IMAGE}},
-  assembly{..., photo${IMAGE}, photo2${IMAGE}}
+  assembly{..., photo${IMAGE}, photo2${IMAGE}, photo3${IMAGE}}
 }`)
 
 export const RESOURCES_QUERY = defineQuery(`{

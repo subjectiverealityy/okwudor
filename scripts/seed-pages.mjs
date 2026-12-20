@@ -190,6 +190,13 @@ export const pageDocuments = () => [
       eyebrow: 'Current Officers',
       heading: 'Okwudor Peoples Assembly',
       people: people(['Ichie Joachim Mbama', 'President General'], ['Lolo Grace Jinehu', 'Chairperson, Okwudor Peoples Assembly — Women Wing']),
+      zonalHeading: 'Zonal Chairmen',
+      zonalChairmen: people(
+        ['Mr Chima Madu', 'Umuduruogba Zone'],
+        ['Engr. Andy Moore Ojinnaka', 'Umuseke Zone'],
+        ['Mr Okwudiri Izuaghadike', 'Umuofeke Zone'],
+        ['Ichie Obi Obioma', 'Umuelem Zone'],
+      ),
       body: pt(
         'Okwudor Peoples Assembly (OPA) is the central administrative body for Okwudor. It is headed by a President General, Ichie Joachim Mbama. There is also the Okwudor Peoples Assembly, Women Wing, headed by Lolo Grace Jinehu which, as the name implies, handles the affairs of all women in Okwudor. There is a Chairman for each of the four zones of Okwudor. Subject to the supreme authority and direction of the Obi of Okwudor, the OPA is in charge of all matters of development in Okwudor.',
       ),
