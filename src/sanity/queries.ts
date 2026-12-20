@@ -19,6 +19,7 @@ export const HOME_QUERY = defineQuery(`*[_id == "homePage"][0]{
   guide,
   "aboutZones": *[_id == "aboutPage"][0].structure.zones[]{villages},
   "directions": *[_id == "eventsPage"][0].directions,
+  "artisans": *[_id == "resourcesPage"][0].artisans,
   "latestPosts": *[_type == "post" && defined(slug.current)] | order(publishedAt desc)[0...3]{
     _id, _type, title, "slug": slug.current, publishedAt, excerpt
   }

@@ -1,10 +1,11 @@
 import Link from 'next/link'
-import {ArrowRight, BookOpen, Hammer, Handshake, Images, HeartHandshake, type LucideIcon} from 'lucide-react'
+import {ArrowRight, BookOpen, Handshake, Images, HeartHandshake, type LucideIcon} from 'lucide-react'
 
 // import {zoneStats} from '@/components/blocks' // for the number cards in the About teaser (switched off)
 import {Directions} from '@/components/Directions'
 import {EventList} from '@/components/EventList'
 import {PhotoGrid} from '@/components/PhotoGrid'
+import {Resource} from '@/components/Resource'
 import {SanityImage} from '@/components/SanityImage'
 import {editAttr} from '@/sanity/dataAttribute'
 import {cachedSanity, WithFetchOptions, type FetchOptions} from '@/sanity/live'
@@ -118,12 +119,10 @@ async function Home({options}: {options: FetchOptions}) {
             <GuideCard card={guide?.about} href="/about" icon={HeartHandshake} linkLabel={guide?.linkLabel} />
             <GuideCard card={guide?.resources} href="/resources" icon={BookOpen} linkLabel={guide?.linkLabel} />
             <GuideCard card={guide?.gallery} href="/gallery" icon={Images} linkLabel={guide?.linkLabel} />
-            <GuideCard
-              card={guide?.artisans}
-              href="/resources#artisans"
-              icon={Hammer}
-              linkLabel={guide?.linkLabel}
-              badge={guide?.artisans?.badge}
+            {/* The same Artisans card as on the Resources page, with the same content. */}
+            <Resource
+              card={page?.artisans}
+              button={page?.artisans?.buttonLabel ? {label: page.artisans.buttonLabel, href: '/resources#contact'} : null}
               className="md:col-span-2"
             />
           </div>
@@ -223,37 +222,15 @@ async function Home({options}: {options: FetchOptions}) {
   )
 }
 
-function GuideCard({
-  card,
-  href,
-  icon: Icon,
-  linkLabel,
-  badge,
-  className = '',
-}: {
-  card?: Card
-  href: string
-  icon: LucideIcon
-  linkLabel?: string
-  /** Small pill beside the icon, e.g. "Coming soon". */
-  badge?: string
-  className?: string
-}) {
+function GuideCard({card, href, icon: Icon, linkLabel}: {card?: Card; href: string; icon: LucideIcon; linkLabel?: string}) {
   if (!card?.title) return null
   return (
     <Link
       href={href}
-      className={`group flex flex-col rounded-xl bg-white p-7 transition-shadow hover:shadow-[0_12px_32px_-16px_rgb(41_51_119/0.35)] md:p-8 ${className}`}
+      className="group flex flex-col rounded-xl bg-white p-7 transition-shadow hover:shadow-[0_12px_32px_-16px_rgb(41_51_119/0.35)] md:p-8"
     >
-      <span className="flex items-center justify-between gap-3">
-        <span className="grid size-[3.25rem] place-items-center rounded-lg bg-surface-alt text-primary">
-          <Icon className="size-[1.375rem]" strokeWidth={1.75} aria-hidden />
-        </span>
-        {badge && (
-          <span className="rounded-full bg-primary px-3 py-1 text-xs font-bold tracking-[0.08em] text-white uppercase">
-            {badge}
-          </span>
-        )}
+      <span className="grid size-[3.25rem] place-items-center rounded-lg bg-surface-alt text-primary">
+        <Icon className="size-[1.375rem]" strokeWidth={1.75} aria-hidden />
       </span>
       <h3 className="mt-6 text-[1.375rem] font-medium text-ink">{card.title}</h3>
       {card.text && <p className="mt-2 text-[0.9375rem] leading-relaxed text-body">{card.text}</p>}

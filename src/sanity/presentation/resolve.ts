@@ -44,7 +44,12 @@ export const resolve: PresentationPluginOptions['resolve'] = {
       ],
     }),
     leadershipPage: defineLocations({locations: [{title: 'Leadership', href: '/leadership'}]}),
-    resourcesPage: defineLocations({locations: [{title: 'Resources', href: '/resources'}]}),
+    resourcesPage: defineLocations({
+      locations: [
+        {title: 'Resources', href: '/resources'},
+        {title: 'Home (Artisans card)', href: '/'},
+      ],
+    }),
     galleryPage: defineLocations({locations: [{title: 'Gallery', href: '/gallery'}]}),
     galleryImage: defineLocations({
       locations: [

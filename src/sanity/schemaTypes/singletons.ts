@@ -137,13 +137,15 @@ export const homePage = defineType({
       card('about', 'Card 2 (goes to About)'),
       card('resources', 'Card 3 (goes to Resources)'),
       card('gallery', 'Card 4 (goes to Gallery)'),
-      card(
-        'artisans',
-        'Card 5 (goes to the Artisans card on Resources)',
-        [text('badge', 'Small label', {max: 20, description: 'For example "Coming soon". Leave empty to hide.'})],
-        'Shown full width under the other cards. Leave the title empty to hide.',
-      ),
-    ]),
+      // Replaced by the Artisans card from the Resources page. Hidden, so old saved text doesn't show as an unknown field.
+      defineField({
+        name: 'artisans',
+        title: 'Artisans',
+        type: 'object',
+        hidden: true,
+        fields: ['title', 'text', 'badge'].map((name) => defineField({name, type: 'string'})),
+      }),
+    ], 'The Artisans card under these comes from the Resources page.'),
   ],
   preview: {prepare: () => ({title: 'Home page'})},
 })
@@ -358,7 +360,7 @@ export const resourcesPage = defineType({
       'Goes to the donation link in Site settings, or to the contact box until a real donation link is set. Leave empty to hide.',
       [bankAccounts],
     ),
-    resourceCard('artisans', 'Artisans card', 'Goes to the contact box. Leave empty to hide.'),
+    resourceCard('artisans', 'Artisans card (also on the home page)', 'Goes to the contact box. Leave empty to hide.'),
     resourceCard('institutions', 'Institutions card', 'Goes to the Gallery. Leave empty to hide.'),
     resourceCard('infrastructure', 'Infrastructure card', 'Goes to the Gallery. Leave empty to hide.'),
     resourceCard('constitution', 'Constitution card', 'Leave empty to hide.'),

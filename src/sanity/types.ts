@@ -47,6 +47,8 @@ export interface HomePage {
   blog?: {eyebrow?: string; heading?: string; buttonLabel?: string}
   about?: {eyebrow?: string; heading?: string; text?: string; buttonLabel?: string}
   aboutZones?: {villages?: string}[] | null
+  /** The Artisans card from the Resources page. */
+  artisans?: ResourceCard | null
   directions?: EventsPage['directions'] | null
   latestPosts?: (PostSummary & {excerpt?: string})[]
   guide?: {
@@ -57,7 +59,6 @@ export interface HomePage {
     about?: Card
     resources?: Card
     gallery?: Card
-    artisans?: Card & {badge?: string}
   }
 }
 
