@@ -93,16 +93,21 @@ async function Leadership({options}: {options: FetchOptions}) {
               <SectionIntro eyebrow={assembly.eyebrow} heading={assembly.heading} />
               <RichText value={assembly.body} className="mt-5 text-[0.9375rem] leading-relaxed text-body" />
               <PeopleList people={assembly.people} className="mt-6 text-[1.0625rem] text-body" />
-              {(assembly.photo?.asset || assembly.photo2?.asset || assembly.photo3?.asset) && (
-                // First photo centred on its own row, the same width as the two below it.
-                <div className="mt-10 grid grid-cols-2 gap-x-4 gap-y-8 sm:gap-x-6">
+              {(assembly.photo?.asset || assembly.photo2?.asset) && (
+                // Stacked and centred at every width; the second photo is always narrower than the first.
+                <div className="mt-10 flex flex-col items-center gap-8">
                   <AssemblyPhoto
                     image={assembly.photo}
                     caption={assembly.photoCaption}
-                    className="col-span-2 mx-auto w-[calc(50%-0.5rem)] sm:w-[calc(50%-0.75rem)]"
+                    className="w-full max-w-[22rem]"
+                    sizes="(min-width: 400px) 352px, 100vw"
                   />
-                  <AssemblyPhoto image={assembly.photo2} caption={assembly.photo2Caption} />
-                  <AssemblyPhoto image={assembly.photo3} caption={assembly.photo3Caption} />
+                  <AssemblyPhoto
+                    image={assembly.photo2}
+                    caption={assembly.photo2Caption}
+                    className="w-4/5 max-w-[17.5rem]"
+                    sizes="(min-width: 400px) 280px, 80vw"
+                  />
                 </div>
               )}
               {assembly.zonalChairmen?.length ? (
@@ -135,12 +140,22 @@ async function Leadership({options}: {options: FetchOptions}) {
   )
 }
 
-function AssemblyPhoto({image, caption, className}: {image?: SanityImageValue; caption?: string; className?: string}) {
+function AssemblyPhoto({
+  image,
+  caption,
+  className,
+  sizes,
+}: {
+  image?: SanityImageValue
+  caption?: string
+  className: string
+  sizes: string
+}) {
   if (!image?.asset) return null
   return (
     <figure className={className}>
       <div className="relative aspect-3/4 overflow-hidden rounded-xl bg-white">
-        <SanityImage image={image} fill sizes="(min-width: 768px) 370px, 45vw" className="object-contain" />
+        <SanityImage image={image} fill sizes={sizes} className="object-contain" />
       </div>
       {caption && <figcaption className="mt-3 text-center text-sm font-medium text-ink">{caption}</figcaption>}
     </figure>
